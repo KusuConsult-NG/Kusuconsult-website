@@ -132,7 +132,7 @@ export default function Contact() {
                                     {status.kind === 'sent' && (
                                         <span className="text-ink">Thank you. Your message is on its way to us.</span>
                                     )}
-                                    {status.kind === 'error' && <span className="text-[#A33A1E]">{status.message}</span>}
+                                    {status.kind === 'error' && <span className="text-[#F08A6C]">{status.message}</span>}
                                 </p>
                                 <button
                                     type="submit"

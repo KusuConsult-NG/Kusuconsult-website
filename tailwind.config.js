@@ -8,23 +8,26 @@ module.exports = {
     theme: {
         extend: {
             colors: {
+                // Theme tokens are CSS variables (see globals.css) so the palette can change in one place.
                 ink: {
-                    DEFAULT: "#0F0F0D",
-                    soft: "#1A1A17",
+                    DEFAULT: "rgb(var(--ink) / <alpha-value>)",
                 },
                 paper: {
-                    DEFAULT: "#F4F2ED",
-                    deep: "#EAE6DD",
+                    DEFAULT: "rgb(var(--paper) / <alpha-value>)",
+                    deep: "rgb(var(--paper-deep) / <alpha-value>)",
                 },
-                line: "#D9D4C8",
-                stone: "#6E6A61",
+                line: "rgb(var(--line) / <alpha-value>)",
+                stone: "rgb(var(--stone) / <alpha-value>)",
+                // Fixed tones for sections that are always dark.
+                night: "#0D0D0C",
+                cream: "#ECE8DF",
                 // Taken from the KusuConsult logo.
                 brand: {
                     DEFAULT: "#1BA6E8",
-                    deep: "#0C75AE",
+                    deep: "rgb(var(--brand-deep) / <alpha-value>)",
                     teal: "#4C9AA6",
                 },
-                primary: "#0C75AE",
+                primary: "rgb(var(--brand-deep) / <alpha-value>)",
             },
             fontFamily: {
                 sans: ["var(--font-sans)", "system-ui", "sans-serif"],

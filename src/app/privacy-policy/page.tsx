@@ -90,7 +90,7 @@ export default function PrivacyPolicy() {
         {/* ── Table of Contents ── */}
         <nav
           aria-label="Table of contents"
-          className="mb-14 bg-white/50 border border-line p-6 rounded-[4px]"
+          className="mb-14 bg-paper-deep border border-line p-6 rounded-[4px]"
         >
           <h2 className="text-ink font-bold mb-4 text-sm uppercase tracking-widest">
             Contents
@@ -111,7 +111,7 @@ export default function PrivacyPolicy() {
         </nav>
 
         {/* ── Policy Body ── */}
-        <div className="space-y-14 bg-white/50 border border-line p-8 md:p-12 rounded-[4px]">
+        <div className="space-y-14 bg-paper-deep border border-line p-8 md:p-12 rounded-[4px]">
 
           {/* 01 Introduction */}
           <section id="introduction" className="space-y-4 leading-relaxed scroll-mt-28">
@@ -980,7 +980,7 @@ export default function PrivacyPolicy() {
               processed directly by KusuConsult, please contact:
             </p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="p-6 bg-white/50 border border-line rounded-[4px] space-y-2">
+              <div className="p-6 bg-paper-deep border border-line rounded-[4px] space-y-2">
                 <h4 className="text-ink font-bold">Address</h4>
                 <p className="text-sm text-ink/70">
                   No. 23, Nenrot Plaza, Domkat Bali Road
@@ -988,7 +988,7 @@ export default function PrivacyPolicy() {
                   Jos, Plateau State, Nigeria
                 </p>
               </div>
-              <div className="p-6 bg-white/50 border border-line rounded-[4px] space-y-2">
+              <div className="p-6 bg-paper-deep border border-line rounded-[4px] space-y-2">
                 <h4 className="text-ink font-bold">Email</h4>
                 <a
                   href="mailto:admin@kusuconsult.com"
@@ -1007,7 +1007,7 @@ export default function PrivacyPolicy() {
                   </a>
                 </p>
               </div>
-              <div className="p-6 bg-white/50 border border-line rounded-[4px] space-y-2">
+              <div className="p-6 bg-paper-deep border border-line rounded-[4px] space-y-2">
                 <h4 className="text-ink font-bold">Telephone</h4>
                 <p className="text-sm text-ink/70">+234 703 617 1049</p>
               </div>

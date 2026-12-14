@@ -6,7 +6,7 @@ import { ArrowUpRight, ArrowDown } from 'lucide-react'
 import { projects } from './projectData'
 
 const facts = [
-    { label: 'Founded', value: '2017, by Stephen Sunday' },
+    { label: 'Founded', value: '2017' },
     { label: 'Registered', value: 'RC 1864177' },
     { label: 'Studio', value: 'Jos, Plateau State, Nigeria' },
     { label: 'Sectors', value: 'Public sector, agriculture, SMEs, fintech and Web3, education' },
@@ -77,25 +77,25 @@ export default function Hero() {
 
                     {/* Work index */}
                     <motion.div {...rise(0.3)} className="col-span-12 lg:col-span-5 lg:col-start-8">
-                        <div className="rounded-[4px] bg-ink p-6 text-paper md:p-8">
-                            <div className="eyebrow flex justify-between text-paper/50">
+                        <div className="rounded-[4px] bg-night p-6 ring-1 ring-line text-cream md:p-8">
+                            <div className="eyebrow flex justify-between text-cream/50">
                                 <span>Selected work</span>
                                 <span>{String(projects.length).padStart(2, '0')}</span>
                             </div>
                             <ol className="mt-6">
                                 {projects.map((p, i) => (
-                                    <li key={p.name} className="border-t border-paper/10 first:border-t-0">
+                                    <li key={p.name} className="border-t border-cream/10 first:border-t-0">
                                         <Link
                                             href={`/#${p.slug}`}
                                             className="group flex items-baseline gap-4 py-2.5 text-[15px]"
                                         >
-                                            <span className="font-mono text-[11px] text-paper/40">
+                                            <span className="font-mono text-[11px] text-cream/40">
                                                 {String(i + 1).padStart(2, '0')}
                                             </span>
-                                            <span className="flex-1 truncate text-paper/85 transition-colors group-hover:text-paper">
+                                            <span className="flex-1 truncate text-cream/85 transition-colors group-hover:text-cream">
                                                 {p.name}
                                             </span>
-                                            <span className="hidden text-[13px] text-paper/40 sm:inline">{p.sector}</span>
+                                            <span className="hidden text-[13px] text-cream/40 sm:inline">{p.sector}</span>
                                         </Link>
                                     </li>
                                 ))}

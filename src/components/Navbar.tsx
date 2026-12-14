@@ -16,11 +16,11 @@ const navLinks = [
 export function Wordmark({ tone = 'dark' }: { tone?: 'dark' | 'light' }) {
     return (
         <span className="flex items-center gap-3">
-            <span className="relative block h-8 w-8 overflow-hidden rounded-[3px] bg-ink">
+            <span className="relative block h-8 w-8 overflow-hidden rounded-[3px] bg-night ring-1 ring-cream/10">
                 <Image src="/images/mark.png" alt="" fill sizes="32px" className="object-cover" priority />
             </span>
             <span
-                className={`text-[17px] font-semibold tracking-[-0.02em] ${tone === 'dark' ? 'text-ink' : 'text-paper'}`}
+                className={`text-[17px] font-semibold tracking-[-0.02em] ${tone === 'dark' ? 'text-ink' : 'text-cream'}`}
             >
                 KusuConsult
             </span>
