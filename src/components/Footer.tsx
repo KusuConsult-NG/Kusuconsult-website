@@ -1,69 +1,85 @@
-'use client'
-
 import Link from 'next/link'
+import { Wordmark } from './Navbar'
+
+const navigate = [
+    { name: 'Services', href: '/#services' },
+    { name: 'Work', href: '/#projects' },
+    { name: 'Studio', href: '/#about' },
+    { name: 'Contact', href: '/#contact' },
+    { name: 'Privacy policy', href: '/privacy-policy' },
+]
+
+const services = ['Product engineering', 'Strategy and consulting', 'AI and blockchain', 'Quality and security']
 
 export default function Footer() {
     return (
-        <footer className="bg-slate-900 text-white pt-20 pb-10 border-t border-slate-800">
-            <div className="max-w-7xl mx-auto px-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
-                    <div className="space-y-4">
-                        <Link href="/" className="text-2xl font-bold tracking-tight text-white">
-                            Kusu<span className="text-primary">Consult</span>
-                        </Link>
-                        <p className="text-slate-400 text-sm leading-relaxed max-w-xs">
-                            Innovating specifically for your success. We build the future of digital interaction with AI, Cloud, and Software solutions.
+        <footer className="bg-ink text-paper">
+            <div className="container-site pb-10 pt-20 md:pt-28">
+                <div className="border-b border-paper/15 pb-16 md:pb-24">
+                    <p className="eyebrow text-paper/50">New project?</p>
+                    <a
+                        href="mailto:admin@kusuconsult.com"
+                        className="display mt-6 inline-block whitespace-nowrap text-[1.85rem] leading-none transition-colors hover:text-brand sm:text-5xl md:text-7xl lg:text-[6.5rem]"
+                    >
+                        admin@kusuconsult.com
+                    </a>
+                </div>
+
+                <div className="grid grid-cols-2 gap-x-6 gap-y-12 py-16 md:grid-cols-12">
+                    <div className="col-span-2 md:col-span-5">
+                        <Wordmark tone="light" />
+                        <p className="mt-6 max-w-xs text-[15px] leading-relaxed text-paper/55">
+                            A software studio in Jos, Nigeria, building platforms for public services, markets and
+                            communities since 2017.
                         </p>
                     </div>
 
-                    <div>
-                        <h4 className="text-lg font-bold mb-6 text-white">Company</h4>
-                        <ul className="space-y-3 text-sm text-slate-400">
-                            <li><Link href="/#about" className="hover:text-primary transition-colors">About Us</Link></li>
-                            <li><Link href="/#services" className="hover:text-primary transition-colors">Services</Link></li>
-                            <li><Link href="/#projects" className="hover:text-primary transition-colors">Projects</Link></li>
-                            <li><Link href="/privacy-policy" className="hover:text-primary transition-colors">Privacy Policy</Link></li>
-                            <li><Link href="/#contact" className="hover:text-primary transition-colors">Contact</Link></li>
+                    <div className="md:col-span-2">
+                        <p className="eyebrow text-paper/45">Navigate</p>
+                        <ul className="mt-5 space-y-3 text-[15px]">
+                            {navigate.map((l) => (
+                                <li key={l.name}>
+                                    <Link href={l.href} className="link-underline text-paper/80 hover:text-paper">
+                                        {l.name}
+                                    </Link>
+                                </li>
+                            ))}
                         </ul>
                     </div>
 
-                    <div>
-                        <h4 className="text-lg font-bold mb-6 text-white">Contact</h4>
-                        <ul className="space-y-3 text-sm text-slate-400">
-                            <li className="flex items-start"><span className="font-bold text-white mr-2">Tel:</span> +234 703 617 1049</li>
-                            <li className="flex items-start"><span className="font-bold text-white mr-2">Email:</span> admin@kusuconsult.com</li>
-                            <li className="flex items-start"><span className="font-bold text-white mr-2">Addr:</span> No.23, Nenrot Plaza, Domkat Bali Road, Jos, Plateau State. Nigeria</li>
+                    <div className="md:col-span-2">
+                        <p className="eyebrow text-paper/45">Services</p>
+                        <ul className="mt-5 space-y-3 text-[15px] text-paper/80">
+                            {services.map((s) => (
+                                <li key={s}>{s}</li>
+                            ))}
                         </ul>
                     </div>
 
-                    <div>
-                        <h4 className="text-lg font-bold mb-6 text-white">Services</h4>
-                        <ul className="space-y-3 text-sm text-slate-400">
-                            <li><Link href="#" className="hover:text-primary transition-colors">Web Development</Link></li>
-                            <li><Link href="#" className="hover:text-primary transition-colors">Mobile Applications</Link></li>
-                            <li><Link href="#" className="hover:text-primary transition-colors">AI & Machine Learning</Link></li>
-                            <li><Link href="#" className="hover:text-primary transition-colors">Cloud Consultancy</Link></li>
+                    <div className="col-span-2 md:col-span-3">
+                        <p className="eyebrow text-paper/45">Contact</p>
+                        <ul className="mt-5 space-y-3 text-[15px] text-paper/80">
+                            <li>
+                                <a href="tel:+2347036171049" className="link-underline hover:text-paper">
+                                    +234 703 617 1049
+                                </a>
+                            </li>
+                            <li>
+                                <a href="mailto:admin@kusuconsult.com" className="link-underline hover:text-paper">
+                                    admin@kusuconsult.com
+                                </a>
+                            </li>
+                            <li className="leading-relaxed text-paper/60">
+                                No. 23, Nenrot Plaza, Domkat Bali Road,
+                                <br /> Jos, Plateau State, Nigeria
+                            </li>
                         </ul>
-                    </div>
-
-                    <div>
-                        <h4 className="text-lg font-bold mb-6 text-white">Newsletter</h4>
-                        <p className="text-slate-400 text-sm mb-4">Subscribe to our newsletter for the latest tech updates.</p>
-                        <form className="flex">
-                            <input
-                                type="email"
-                                placeholder="Enter email"
-                                className="w-full px-4 py-2 rounded-l-lg bg-slate-800 border-none text-white focus:ring-1 focus:ring-primary outline-none text-sm placeholder-slate-500"
-                            />
-                            <button className="px-4 py-2 bg-primary hover:bg-indigo-600 rounded-r-lg text-white font-bold text-sm transition-colors">
-                                Join
-                            </button>
-                        </form>
                     </div>
                 </div>
 
-                <div className="pt-8 border-t border-slate-800 text-center text-sm text-slate-500">
-                    <p>&copy; {new Date().getFullYear()} KusuConsult. All rights reserved.</p>
+                <div className="eyebrow flex flex-col justify-between gap-3 border-t border-paper/15 pt-8 text-paper/45 sm:flex-row">
+                    <span>&copy; {new Date().getFullYear()} KusuConsult. All rights reserved.</span>
+                    <span>Jos — Nigeria</span>
                 </div>
             </div>
         </footer>

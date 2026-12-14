@@ -1,107 +1,98 @@
-'use client'
+import SectionHeader from './SectionHeader'
+import Reveal from './Reveal'
 
-import { motion } from 'framer-motion'
-import { CheckCircle2, Heart, Zap, Shield, Users, Globe2, BookOpen } from 'lucide-react'
-import Image from 'next/image'
+const values = [
+    {
+        title: 'Excellence',
+        text: 'Careful work at every layer, from system architecture to the support call after launch.',
+    },
+    {
+        title: 'Innovation',
+        text: 'New technology where it earns its place, never as decoration.',
+    },
+    {
+        title: 'Integrity',
+        text: 'Clear scopes, honest timelines and straight answers, especially when the news is inconvenient.',
+    },
+    {
+        title: 'Collaboration',
+        text: 'We work inside your team, not at arm’s length from it.',
+    },
+]
+
+const initiatives = [
+    {
+        title: 'Women in Tech & Blockchain',
+        text: 'Meetups led by women working in the field, created to bring more women into blockchain and give them mentors who have done it.',
+    },
+    {
+        title: 'Blockchain Development Academy',
+        text: 'Intensive three-month bootcamps for new and experienced engineers, with a deliberate focus on growing the number of women developers.',
+    },
+]
 
 export default function About() {
     return (
-        <section id="about" className="py-24 px-6 bg-slate-50 overflow-hidden">
-            <div className="max-w-7xl mx-auto space-y-24">
+        <section id="about" className="scroll-mt-16 py-24 md:py-36">
+            <div className="container-site">
+                <SectionHeader
+                    index="03"
+                    label="Studio"
+                    title={
+                        <>
+                            Building from Jos
+                            <br className="hidden md:block" /> <em className="italic">since 2017.</em>
+                        </>
+                    }
+                />
 
-                {/* Main Introduction */}
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-                    <motion.div
-                        initial={{ opacity: 0, x: -50 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.8 }}
-                        viewport={{ once: true }}
-                    >
-                        <div className="inline-flex items-center px-3 py-1 rounded-full bg-indigo-100 text-primary text-xs font-bold uppercase tracking-wider mb-6">
-                            Our Vision
-                        </div>
-                        <h2 className="text-3xl md:text-5xl font-bold text-slate-900 mb-6 leading-tight">
-                            Experience & Knowledge <span className="text-primary">Since 2017</span>
-                        </h2>
-                        <div className="space-y-6 text-lg text-slate-600 leading-relaxed">
-                            <p>
-                                KusuConsult is a premier software development and blockchain consultancy firm. We specialize in delivering high-impact, innovative solutions tailored to address unique enterprise challenges.
-                            </p>
-                            <p>
-                                With over a decade of collective experience and 7+ years serving the blockchain ecosystem, we empower clients to harness emerging technologies—including AI, Web3, and Cloud computing—to drive sustainable growth and operational efficiency.
-                            </p>
-                        </div>
-                    </motion.div>
-
-                    {/* Office Image */}
-                    <motion.div
-                        initial={{ opacity: 0, scale: 0.95 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
-                        transition={{ duration: 0.8 }}
-                        viewport={{ once: true }}
-                        className="relative h-[400px] w-full lg:h-[600px] rounded-3xl overflow-hidden shadow-2xl border border-slate-100"
-                    >
-                        <Image
-                            src="/images/about_authentic_team.png"
-                            alt="KusuConsult Office and Professional Team"
-                            fill
-                            className="object-cover"
-                            sizes="(max-width: 768px) 100vw, 50vw"
-                        />
-                    </motion.div>
-                </div>
-
-                {/* Core Values Section */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                    {[
-                        { title: 'Excellence', desc: 'Uncompromising commitment to quality execution, from code architecture to client support.', icon: Heart, color: 'text-rose-500', bg: 'bg-rose-50' },
-                        { title: 'Innovation', desc: 'Pioneering cutting-edge solutions that anticipate and solve evolving market needs.', icon: Zap, color: 'text-amber-500', bg: 'bg-amber-50' },
-                        { title: 'Integrity', desc: 'Operating with absolute transparency, honesty, and ethical standards in all engagements.', icon: Shield, color: 'text-emerald-500', bg: 'bg-emerald-50' },
-                        { title: 'Collaboration', desc: 'Fostering synergistic partnerships with clients to ensure alignment and shared success.', icon: Users, color: 'text-blue-500', bg: 'bg-blue-50' },
-                    ].map((value, i) => (
-                        <div key={i} className="p-6 bg-white rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
-                            <div className={`w-10 h-10 rounded-lg ${value.bg} ${value.color} flex items-center justify-center mb-4`}>
-                                <value.icon className="w-5 h-5" />
-                            </div>
-                            <h4 className="text-lg font-bold text-slate-900 mb-2">{value.title}</h4>
-                            <p className="text-sm text-slate-600">{value.desc}</p>
-                        </div>
-                    ))}
-                </div>
-
-                {/* Community Impact Section */}
-                <div className="bg-white rounded-3xl p-8 md:p-12 shadow-xl border border-slate-100">
-                    <div className="text-center mb-12">
-                        <h3 className="text-3xl font-bold text-slate-900 mb-4">Social Impact Initiatives</h3>
-                        <p className="text-slate-600 max-w-2xl mx-auto">
-                            We are committed to fostering diversity and education in technology. Our initiatives focus on accelerating adoption and inclusion.
+                <div className="mt-16 grid grid-cols-12 gap-x-6 gap-y-10 md:mt-24">
+                    <Reveal className="col-span-12 md:col-span-5 md:col-start-4">
+                        <p className="text-xl leading-relaxed text-ink md:text-2xl md:leading-[1.45]">
+                            KusuConsult is a software development and blockchain consultancy. We take on problems where
+                            the stakes are public: how citizens reach their government, how patients get help, how
+                            farmers find buyers.
                         </p>
-                    </div>
+                    </Reveal>
+                    <Reveal delay={0.1} className="col-span-12 md:col-span-4">
+                        <p className="text-[16px] leading-relaxed text-ink/70">
+                            Our team brings more than a decade of combined engineering experience and over seven years in
+                            the blockchain ecosystem. We use AI, Web3 and cloud technology where they make a measurable
+                            difference, and keep systems simple everywhere else.
+                        </p>
+                    </Reveal>
+                </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                        <div className="flex flex-col md:flex-row gap-6 p-6 rounded-2xl bg-slate-50 border border-slate-100">
-                            <div className="w-14 h-14 rounded-full bg-pink-100 text-pink-600 flex items-center justify-center shrink-0">
-                                <Globe2 className="w-7 h-7" />
-                            </div>
-                            <div>
-                                <h4 className="text-xl font-bold text-slate-900 mb-2">Women in Tech & Blockchain</h4>
-                                <p className="text-slate-600 text-sm leading-relaxed">
-                                    Hosting specialized meetups to empower female participation in the blockchain space. Curated by successful female leaders to inspire and mentor the next generation.
-                                </p>
-                            </div>
-                        </div>
+                {/* Values */}
+                <div className="mt-24 grid grid-cols-12 gap-x-6 md:mt-32">
+                    <p className="eyebrow col-span-12 mb-8 text-stone md:col-span-3 md:mb-0">How we work</p>
+                    <dl className="col-span-12 grid grid-cols-1 gap-x-6 sm:grid-cols-2 md:col-span-9">
+                        {values.map((v, i) => (
+                            <Reveal key={v.title} delay={(i % 2) * 0.08} className="border-t border-line py-8 pr-4">
+                                <dt className="display text-[1.75rem] leading-tight">{v.title}</dt>
+                                <dd className="mt-3 max-w-sm text-[15px] leading-relaxed text-ink/70">{v.text}</dd>
+                            </Reveal>
+                        ))}
+                    </dl>
+                </div>
 
-                        <div className="flex flex-col md:flex-row gap-6 p-6 rounded-2xl bg-slate-50 border border-slate-100">
-                            <div className="w-14 h-14 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0">
-                                <BookOpen className="w-7 h-7" />
-                            </div>
-                            <div>
-                                <h4 className="text-xl font-bold text-slate-900 mb-2">Blockchain Development Academy</h4>
-                                <p className="text-slate-600 text-sm leading-relaxed">
-                                    Offering intensive 3-month development bootcamps for both aspiring and advanced engineers, with a dedicated focus on increasing female representation in the developer community.
-                                </p>
-                            </div>
-                        </div>
+                {/* Community */}
+                <div className="mt-20 grid grid-cols-12 gap-x-6 md:mt-28">
+                    <p className="eyebrow col-span-12 mb-8 text-stone md:col-span-3 md:mb-0">In the community</p>
+                    <div className="col-span-12 grid grid-cols-1 gap-6 md:col-span-9 lg:grid-cols-2">
+                        {initiatives.map((item, i) => (
+                            <Reveal
+                                key={item.title}
+                                delay={i * 0.08}
+                                className="flex flex-col justify-between rounded-[4px] bg-paper-deep p-8 md:min-h-[260px] md:p-10"
+                            >
+                                <span className="font-mono text-[12px] text-stone">{String(i + 1).padStart(2, '0')}</span>
+                                <div className="mt-10">
+                                    <h3 className="display text-3xl leading-tight">{item.title}</h3>
+                                    <p className="mt-4 text-[15px] leading-relaxed text-ink/70">{item.text}</p>
+                                </div>
+                            </Reveal>
+                        ))}
                     </div>
                 </div>
             </div>
