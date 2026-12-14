@@ -18,7 +18,7 @@ export default function Projects() {
                             <br className="hidden md:block" /> <em className="italic text-brand">product experience</em>
                         </>
                     }
-                    intro="KusuConsult — platforms we have designed, built and supported across government, healthcare, agriculture, commerce and Web3."
+                    intro="KusuConsult — software platforms, agricultural technology, business operations systems, civic applications and Web3 products, including founder-led ventures and product initiatives."
                 />
 
                 <ol className="mt-20 md:mt-28">
@@ -40,11 +40,19 @@ export default function Projects() {
                                 <div className="col-span-10 col-start-3 md:col-span-4 md:col-start-auto">
                                     <p className="text-[15px] font-medium text-paper">{project.category}</p>
                                     <p className="mt-2 text-[15px] leading-relaxed text-paper/60">{project.description}</p>
+                                    <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-paper/45">
+                                        {project.highlights.map((h) => (
+                                            <li key={h} className="before:mr-2 before:text-brand before:content-['—']">
+                                                {h}
+                                            </li>
+                                        ))}
+                                    </ul>
                                 </div>
-                                <div className="col-span-10 col-start-3 md:col-span-2 md:col-start-auto md:text-right">
+                                <div className="col-span-10 col-start-3 flex flex-wrap gap-2 md:col-span-2 md:col-start-auto md:flex-col md:items-end">
                                     <span className="eyebrow inline-block rounded-full border border-paper/20 px-3 py-1 text-paper/70">
                                         {project.sector}
                                     </span>
+                                    <span className="text-[13px] text-paper/45">{project.status}</span>
                                 </div>
                             </Reveal>
                         </li>
@@ -53,7 +61,9 @@ export default function Projects() {
 
                 <Reveal className="mt-16 flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
                     <p className="max-w-md text-paper/60">
-                        Want the detail behind any of these? We&rsquo;re happy to walk you through the work.
+                        Our wider experience also spans business portals, onboarding systems, cooperative tools,
+                        export-readiness workflows and internal dashboards. Further projects and work samples are
+                        available on request.
                     </p>
                     <Link
                         href="/#contact"

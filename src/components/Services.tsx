@@ -3,28 +3,52 @@ import Reveal from './Reveal'
 
 const services = [
     {
-        title: 'Product engineering',
+        title: 'Custom software development',
         description:
-            'Web platforms, mobile apps and the back-office systems behind them. We build for the network conditions, devices and scale your users actually have.',
-        points: ['Web and mobile applications', 'APIs and integrations', 'Cloud infrastructure'],
+            'Software that helps organisations manage operations, improve productivity and deliver better services, built around real-world requirements.',
+        points: [
+            'Business applications and web platforms',
+            'Mobile apps',
+            'Dashboards and management systems',
+            'Registration platforms',
+            'APIs and integrations',
+            'Payment-enabled systems',
+        ],
     },
     {
-        title: 'Strategy and consulting',
+        title: 'Digital transformation and automation',
         description:
-            'Before anything is built, we work out what should be. Discovery, technical planning and digital transformation for organisations modernising how they operate.',
-        points: ['Discovery and scoping', 'Technical architecture', 'Digital transformation'],
+            'Moving organisations from manual or fragmented operations to structured digital processes, so less time goes on avoidable admin and decisions rest on better information.',
+        points: ['Onboarding and recordkeeping', 'Approvals and payments', 'Reporting', 'Internal administration'],
     },
     {
-        title: 'AI and blockchain',
+        title: 'Artificial intelligence and data',
         description:
-            'Applied AI for contact centres, support and automation, and blockchain systems where shared, verifiable records genuinely matter. Seven years of Web3 work behind it.',
-        points: ['AI assistants and automation', 'Smart contracts and DApps', 'Data and machine learning'],
+            'Practical AI where it provides measurable value, weighed against reliability, user needs, privacy and operational requirements.',
+        points: ['AI strategy', 'Workflow automation', 'Decision support', 'Analytics', 'AI in existing products'],
     },
     {
-        title: 'Quality and security',
+        title: 'Blockchain and Web3',
         description:
-            'Testing, security review and compliance work that keeps systems handling public and personal data dependable and accountable.',
-        points: ['Testing and QA', 'Security reviews', 'Data protection compliance'],
+            'Translating complex blockchain concepts into applications that answer practical needs in business, agriculture, financial technology and digital services. Seven years of Web3 work behind it.',
+        points: ['Decentralised applications', 'Smart-contract use cases', 'Web3 product strategy', 'Developer education'],
+    },
+    {
+        title: 'Public-sector and civic technology',
+        description:
+            'Digital services that improve public administration, citizen engagement and institutional delivery, designed with usability, accountability, data protection and access control in mind.',
+        points: ['Citizen-facing apps', 'Incident reporting', 'Information management', 'Inter-agency workflows'],
+    },
+    {
+        title: 'Product development and project management',
+        description: 'Turning ideas into structured, actionable technology projects that are ready to deliver.',
+        points: ['Requirements and scoping', 'Technical documentation', 'Roadmaps', 'QA and deployment readiness'],
+    },
+    {
+        title: 'Training, speaking and ecosystem development',
+        description:
+            'Technology creates more value when people have the knowledge and confidence to use it, so we invest in skills, workshops, developer education and the wider ecosystem.',
+        points: ['Training and workshops', 'Speaking engagements', 'Developer education', 'Ecosystem collaboration'],
     },
 ]
 
@@ -41,7 +65,7 @@ export default function Services() {
                             <br className="hidden md:block" /> to <em className="italic">long after</em> launch.
                         </>
                     }
-                    intro="One team carries a product from scoping through engineering, launch and the years of support that follow."
+                    intro="Technology consulting, software development and digital transformation, shaped around the needs of each organisation we work with."
                 />
 
                 <div className="mt-20 grid grid-cols-12 gap-x-6 md:mt-28">
