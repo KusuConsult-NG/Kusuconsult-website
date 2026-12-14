@@ -2,8 +2,11 @@
 
 import { Resend } from 'resend'
 
-// Where contact form submissions are delivered.
-const CONTACT_TO_EMAIL = process.env.CONTACT_TO_EMAIL || 'kusuconsult@gmail.com'
+// Where contact form submissions are delivered (comma-separated in CONTACT_TO_EMAIL to override).
+const CONTACT_TO_EMAILS = (process.env.CONTACT_TO_EMAIL || 'admin@kusuconsult.com,kusuconsult@gmail.com')
+    .split(',')
+    .map((address) => address.trim())
+    .filter(Boolean)
 
 // Sender address. It must be on a domain verified in Resend. Until kusuconsult.com is
 // verified, set CONTACT_FROM_EMAIL to "KusuConsult Website <onboarding@resend.dev>"
@@ -33,7 +36,7 @@ export async function sendContactEmail(formData: FormData) {
     if (!apiKey) {
         console.error('RESEND_API_KEY is not set; contact form email cannot be sent.')
         if (process.env.NODE_ENV !== 'production') {
-            console.log(`[DEV MODE] Simulated email to ${CONTACT_TO_EMAIL}. Subject: ${subject}`)
+            console.log(`[DEV MODE] Simulated email to ${CONTACT_TO_EMAILS.join(', ')}. Subject: ${subject}`)
             return { success: true }
         }
         return { success: false, error: 'Email service is not configured. Please contact us by phone.' }
@@ -43,7 +46,7 @@ export async function sendContactEmail(formData: FormData) {
         const resend = new Resend(apiKey)
         const { error } = await resend.emails.send({
             from: CONTACT_FROM_EMAIL,
-            to: [CONTACT_TO_EMAIL],
+            to: CONTACT_TO_EMAILS,
             replyTo: email,
             subject: `New Contact Form Submission: ${subject}`,
             html: `
