@@ -78,14 +78,14 @@ export default function Contact() {
                                 const res = await sendContactEmail(formData)
                                 if (res.success) {
                                     alert('Message sent successfully!')
-                                    // Normally we would reset the form here
+                                    ;(document.getElementById('contact-form') as HTMLFormElement | null)?.reset()
                                 } else {
                                     alert(res.error || 'Failed to send message.')
                                 }
                             } catch (e) {
                                 alert('An error occurred.')
                             }
-                        }} className="space-y-6 bg-white p-8 rounded-2xl shadow-xl border border-slate-100">
+                        }} id="contact-form" className="space-y-6 bg-white p-8 rounded-2xl shadow-xl border border-slate-100">
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div>
                                     <label className="block text-sm font-semibold text-slate-700 mb-2">Full Name</label>
