@@ -14,17 +14,7 @@ const services = ['Product engineering', 'Strategy and consulting', 'AI and bloc
 export default function Footer() {
     return (
         <footer className="bg-ink text-paper">
-            <div className="container-site pb-10 pt-20 md:pt-28">
-                <div className="border-b border-paper/15 pb-16 md:pb-24">
-                    <p className="eyebrow text-paper/50">New project?</p>
-                    <a
-                        href="mailto:admin@kusuconsult.com"
-                        className="display mt-6 inline-block whitespace-nowrap text-[1.85rem] leading-none transition-colors hover:text-brand sm:text-5xl md:text-7xl lg:text-[6.5rem]"
-                    >
-                        admin@kusuconsult.com
-                    </a>
-                </div>
-
+            <div className="container-site pb-10 pt-8 md:pt-12">
                 <div className="grid grid-cols-2 gap-x-6 gap-y-12 py-16 md:grid-cols-12">
                     <div className="col-span-2 md:col-span-5">
                         <Wordmark tone="light" />
