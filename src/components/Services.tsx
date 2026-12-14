@@ -1,81 +1,77 @@
-'use client'
-
-import { Code, Lightbulb, Bot, ShieldCheck, ArrowRight } from 'lucide-react'
-import { motion } from 'framer-motion'
+import SectionHeader from './SectionHeader'
+import Reveal from './Reveal'
 
 const services = [
     {
-        title: 'Custom Software Architecture',
-        description: 'Bespoke digital ecosystems ranging from high-performance web platforms to enterprise-grade mobile applications, engineered for your specific operational goals.',
-        icon: Code,
-        color: 'text-indigo-600',
-        bg: 'bg-indigo-50',
+        title: 'Product engineering',
+        description:
+            'Web platforms, mobile apps and the back-office systems behind them. We build for the network conditions, devices and scale your users actually have.',
+        points: ['Web and mobile applications', 'APIs and integrations', 'Cloud infrastructure'],
     },
     {
-        title: 'Strategic Consultancy',
-        description: 'Expert technical guidance and digital transformation strategies to navigate complex logic, optimize workflows, and achieve sustainable business growth.',
-        icon: Lightbulb,
-        color: 'text-amber-500',
-        bg: 'bg-amber-50',
+        title: 'Strategy and consulting',
+        description:
+            'Before anything is built, we work out what should be. Discovery, technical planning and digital transformation for organisations modernising how they operate.',
+        points: ['Discovery and scoping', 'Technical architecture', 'Digital transformation'],
     },
     {
-        title: 'Advanced Technologies (Web3 & AI)',
-        description: 'Leveraging Artificial Intelligence, Machine Learning, and Blockchain protocols to drive innovation, automate processes, and secure competitive advantage.',
-        icon: Bot,
-        color: 'text-sky-500',
-        bg: 'bg-sky-50',
+        title: 'AI and blockchain',
+        description:
+            'Applied AI for contact centres, support and automation, and blockchain systems where shared, verifiable records genuinely matter. Seven years of Web3 work behind it.',
+        points: ['AI assistants and automation', 'Smart contracts and DApps', 'Data and machine learning'],
     },
     {
-        title: 'Quality Assurance & Security',
-        description: 'Rigorous testing methodologies and security protocols ensuring your software solutions meet the highest standards of reliability and compliance.',
-        icon: ShieldCheck,
-        color: 'text-emerald-500',
-        bg: 'bg-emerald-50',
+        title: 'Quality and security',
+        description:
+            'Testing, security review and compliance work that keeps systems handling public and personal data dependable and accountable.',
+        points: ['Testing and QA', 'Security reviews', 'Data protection compliance'],
     },
 ]
 
 export default function Services() {
     return (
-        <section id="services" className="py-24 px-6 bg-white relative">
-            <div className="max-w-7xl mx-auto">
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6 }}
-                    viewport={{ once: true }}
-                    className="text-center mb-16"
-                >
-                    <h2 className="text-sm font-bold tracking-widest text-primary uppercase mb-3">Our Core Competencies</h2>
-                    <h3 className="text-3xl md:text-5xl font-bold text-slate-900 mb-6">Engineered for Excellence</h3>
-                    <p className="text-lg text-slate-600 max-w-2xl mx-auto">
-                        We architect robust, scalable solutions designed to elevate your business operations. From concept to deployment, we deliver end-to-end technology services.
-                    </p>
-                </motion.div>
+        <section id="services" className="scroll-mt-16 py-24 md:py-36">
+            <div className="container-site">
+                <SectionHeader
+                    index="01"
+                    label="Services"
+                    title={
+                        <>
+                            From the first workshop
+                            <br className="hidden md:block" /> to <em className="italic">long after</em> launch.
+                        </>
+                    }
+                    intro="One team carries a product from scoping through engineering, launch and the years of support that follow."
+                />
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                    {services.map((service, index) => (
-                        <motion.div
-                            key={index}
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.5, delay: index * 0.1 }}
-                            viewport={{ once: true }}
-                            className="group p-8 rounded-2xl bg-white border border-slate-100 shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300"
-                        >
-                            <div className={`w-14 h-14 rounded-xl ${service.bg} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
-                                <service.icon className={`w-7 h-7 ${service.color}`} />
-                            </div>
-
-                            <h4 className="text-xl font-bold text-slate-900 mb-3">{service.title}</h4>
-                            <p className="text-slate-600 leading-relaxed mb-6 text-sm">
-                                {service.description}
-                            </p>
-
-                            <a href="#" className="inline-flex items-center text-sm font-semibold text-primary hover:text-indigo-700 transition-colors">
-                                Learn more <ArrowRight className="w-4 h-4 ml-1" />
-                            </a>
-                        </motion.div>
-                    ))}
+                <div className="mt-20 grid grid-cols-12 gap-x-6 md:mt-28">
+                    <ol className="col-span-12 md:col-span-9 md:col-start-4">
+                        {services.map((service, i) => (
+                            <li key={service.title} className="border-t border-line last:border-b">
+                                <Reveal className="grid grid-cols-12 gap-x-6 gap-y-5 py-10 md:py-12">
+                                    <span className="col-span-12 font-mono text-[12px] text-stone md:col-span-1 md:pt-2">
+                                        {String(i + 1).padStart(2, '0')}
+                                    </span>
+                                    <h3 className="display col-span-12 text-3xl leading-tight md:col-span-5 md:text-[2.5rem]">
+                                        {service.title}
+                                    </h3>
+                                    <div className="col-span-12 md:col-span-6">
+                                        <p className="text-[16px] leading-relaxed text-ink/75">{service.description}</p>
+                                        <ul className="mt-6 flex flex-wrap gap-2">
+                                            {service.points.map((p) => (
+                                                <li
+                                                    key={p}
+                                                    className="rounded-full border border-line px-3 py-1 text-[13px] text-ink/70"
+                                                >
+                                                    {p}
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                </Reveal>
+                            </li>
+                        ))}
+                    </ol>
                 </div>
             </div>
         </section>

@@ -48,9 +48,9 @@ function SectionHeading({
   return (
     <h2
       id={id}
-      className="text-2xl font-bold text-white mb-6 flex items-center gap-3 scroll-mt-28"
+      className="display text-3xl text-ink mb-6 flex items-center gap-4 scroll-mt-28"
     >
-      <span className="w-9 h-9 shrink-0 rounded-lg bg-primary/20 text-primary flex items-center justify-center text-xs font-bold">
+      <span className="shrink-0 font-mono text-xs text-stone">
         {number}
       </span>
       {title}
@@ -60,7 +60,7 @@ function SectionHeading({
 
 function BulletList({ items }: { items: string[] }) {
   return (
-    <ul className="list-disc pl-6 space-y-1.5 text-slate-400">
+    <ul className="list-disc pl-6 space-y-1.5 text-ink/70">
       {items.map((item, i) => (
         <li key={i}>{item}</li>
       ))}
@@ -69,33 +69,33 @@ function BulletList({ items }: { items: string[] }) {
 }
 
 function SubHeading({ children }: { children: React.ReactNode }) {
-  return <h3 className="text-lg font-semibold text-white mb-3 mt-6">{children}</h3>;
+  return <h3 className="text-lg font-semibold text-ink mb-3 mt-6">{children}</h3>;
 }
 
 export default function PrivacyPolicy() {
   return (
-    <main className="min-h-screen bg-[#030014] text-slate-300 pt-32 pb-20">
+    <main className="min-h-screen bg-paper text-ink/80 pt-32 pb-20">
       <div className="max-w-5xl mx-auto px-6">
 
         {/* ── Page Header ── */}
         <header className="mb-16 text-center">
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 tracking-tight">
+          <h1 className="display text-5xl md:text-7xl text-ink mb-4">
             <span className="text-primary">Privacy&nbsp;Policy</span>
           </h1>
-          <p className="text-slate-400">KusuConsult — Digital Innovation &amp; Solutions</p>
-          <div className="mt-6 h-1 w-20 bg-primary mx-auto rounded-full" />
-          <p className="mt-6 text-sm text-slate-500">Last Updated: August 2026</p>
+          <p className="text-ink/70">KusuConsult — Digital Innovation &amp; Solutions</p>
+          <div className="mt-6 h-px w-20 bg-ink mx-auto" />
+          <p className="mt-6 text-sm text-stone">Last Updated: August 2026</p>
         </header>
 
         {/* ── Table of Contents ── */}
         <nav
           aria-label="Table of contents"
-          className="mb-14 backdrop-blur-md bg-white/5 border border-white/10 p-6 rounded-2xl"
+          className="mb-14 bg-white/50 border border-line p-6 rounded-[4px]"
         >
-          <h2 className="text-white font-bold mb-4 text-sm uppercase tracking-widest">
+          <h2 className="text-ink font-bold mb-4 text-sm uppercase tracking-widest">
             Contents
           </h2>
-          <ol className="grid grid-cols-1 sm:grid-cols-2 gap-1 text-sm text-slate-400">
+          <ol className="grid grid-cols-1 sm:grid-cols-2 gap-1 text-sm text-ink/70">
             {sections.map((s) => (
               <li key={s.id}>
                 <a
@@ -111,7 +111,7 @@ export default function PrivacyPolicy() {
         </nav>
 
         {/* ── Policy Body ── */}
-        <div className="space-y-14 backdrop-blur-md bg-white/5 border border-white/10 p-8 md:p-12 rounded-2xl shadow-2xl">
+        <div className="space-y-14 bg-white/50 border border-line p-8 md:p-12 rounded-[4px]">
 
           {/* 01 Introduction */}
           <section id="introduction" className="space-y-4 leading-relaxed scroll-mt-28">
@@ -164,7 +164,7 @@ export default function PrivacyPolicy() {
             </p>
           </section>
 
-          <hr className="border-white/10" />
+          <hr className="border-line" />
 
           {/* 02 Commitment */}
           <section id="commitment" className="space-y-4 leading-relaxed scroll-mt-28">
@@ -190,7 +190,7 @@ export default function PrivacyPolicy() {
             </p>
           </section>
 
-          <hr className="border-white/10" />
+          <hr className="border-line" />
 
           {/* 03 Scope */}
           <section id="scope" className="space-y-4 leading-relaxed scroll-mt-28">
@@ -226,7 +226,7 @@ export default function PrivacyPolicy() {
             </p>
           </section>
 
-          <hr className="border-white/10" />
+          <hr className="border-line" />
 
           {/* 04 Personal Data Collected */}
           <section id="data-collected" className="space-y-4 leading-relaxed scroll-mt-28">
@@ -276,7 +276,7 @@ export default function PrivacyPolicy() {
                 'security and authentication records.',
               ]}
             />
-            <p className="text-slate-400 text-sm">
+            <p className="text-ink/70 text-sm">
               Passwords and other authentication credentials are intended to be protected using
               appropriate technical and organisational safeguards.
             </p>
@@ -299,7 +299,7 @@ export default function PrivacyPolicy() {
                 'account balances or related records.',
               ]}
             />
-            <p className="text-slate-400 text-sm">
+            <p className="text-ink/70 text-sm">
               Where payments are processed through an external payment provider, payment
               information may be processed directly by that provider under its own privacy policy
               and terms.
@@ -381,7 +381,7 @@ export default function PrivacyPolicy() {
             />
           </section>
 
-          <hr className="border-white/10" />
+          <hr className="border-line" />
 
           {/* 05 Not Collected */}
           <section id="not-collected" className="space-y-4 leading-relaxed scroll-mt-28">
@@ -405,7 +405,7 @@ export default function PrivacyPolicy() {
             </p>
           </section>
 
-          <hr className="border-white/10" />
+          <hr className="border-line" />
 
           {/* 06 How Collected */}
           <section id="how-collected" className="space-y-4 leading-relaxed scroll-mt-28">
@@ -431,7 +431,7 @@ export default function PrivacyPolicy() {
             />
           </section>
 
-          <hr className="border-white/10" />
+          <hr className="border-line" />
 
           {/* 07 Why Process */}
           <section id="why-process" className="space-y-4 leading-relaxed scroll-mt-28">
@@ -466,7 +466,7 @@ export default function PrivacyPolicy() {
             </p>
           </section>
 
-          <hr className="border-white/10" />
+          <hr className="border-line" />
 
           {/* 08 Lawful Bases */}
           <section id="lawful-bases" className="space-y-4 leading-relaxed scroll-mt-28">
@@ -496,7 +496,7 @@ export default function PrivacyPolicy() {
             </p>
           </section>
 
-          <hr className="border-white/10" />
+          <hr className="border-line" />
 
           {/* 09 Client Data */}
           <section id="client-data" className="space-y-4 leading-relaxed scroll-mt-28">
@@ -534,7 +534,7 @@ export default function PrivacyPolicy() {
             </p>
           </section>
 
-          <hr className="border-white/10" />
+          <hr className="border-line" />
 
           {/* 10 AI Processing */}
           <section id="ai-processing" className="space-y-4 leading-relaxed scroll-mt-28">
@@ -572,7 +572,7 @@ export default function PrivacyPolicy() {
             </p>
           </section>
 
-          <hr className="border-white/10" />
+          <hr className="border-line" />
 
           {/* 11 Cookies */}
           <section id="cookies" className="space-y-4 leading-relaxed scroll-mt-28">
@@ -604,7 +604,7 @@ export default function PrivacyPolicy() {
             </p>
           </section>
 
-          <hr className="border-white/10" />
+          <hr className="border-line" />
 
           {/* 12 Sharing */}
           <section id="sharing" className="space-y-4 leading-relaxed scroll-mt-28">
@@ -639,7 +639,7 @@ export default function PrivacyPolicy() {
             </p>
           </section>
 
-          <hr className="border-white/10" />
+          <hr className="border-line" />
 
           {/* 13 International Transfers */}
           <section id="transfers" className="space-y-4 leading-relaxed scroll-mt-28">
@@ -661,7 +661,7 @@ export default function PrivacyPolicy() {
             </p>
           </section>
 
-          <hr className="border-white/10" />
+          <hr className="border-line" />
 
           {/* 14 Security */}
           <section id="security" className="space-y-4 leading-relaxed scroll-mt-28">
@@ -704,7 +704,7 @@ export default function PrivacyPolicy() {
             </p>
           </section>
 
-          <hr className="border-white/10" />
+          <hr className="border-line" />
 
           {/* 15 Retention */}
           <section id="retention" className="space-y-4 leading-relaxed scroll-mt-28">
@@ -726,7 +726,7 @@ export default function PrivacyPolicy() {
             </p>
           </section>
 
-          <hr className="border-white/10" />
+          <hr className="border-line" />
 
           {/* 16 Rights */}
           <section id="rights" className="space-y-4 leading-relaxed scroll-mt-28">
@@ -756,7 +756,7 @@ export default function PrivacyPolicy() {
             </p>
           </section>
 
-          <hr className="border-white/10" />
+          <hr className="border-line" />
 
           {/* 17 Exercise Rights */}
           <section id="exercise-rights" className="space-y-4 leading-relaxed scroll-mt-28">
@@ -769,8 +769,8 @@ export default function PrivacyPolicy() {
               Requests concerning personal data processed directly by KusuConsult may be
               submitted through:
             </p>
-            <div className="p-4 bg-primary/10 border border-primary/20 rounded-xl">
-              <p className="font-semibold text-white">Email:</p>
+            <div className="p-4 bg-primary/10 border border-primary/20 rounded-[4px]">
+              <p className="font-semibold text-ink">Email:</p>
               <a
                 href="mailto:admin@kusuconsult.com"
                 className="text-primary hover:underline"
@@ -790,7 +790,7 @@ export default function PrivacyPolicy() {
             </p>
           </section>
 
-          <hr className="border-white/10" />
+          <hr className="border-line" />
 
           {/* 18 Children */}
           <section id="children" className="space-y-4 leading-relaxed scroll-mt-28">
@@ -809,7 +809,7 @@ export default function PrivacyPolicy() {
             </p>
           </section>
 
-          <hr className="border-white/10" />
+          <hr className="border-line" />
 
           {/* 19 Third-Party */}
           <section id="third-party" className="space-y-4 leading-relaxed scroll-mt-28">
@@ -843,7 +843,7 @@ export default function PrivacyPolicy() {
             </p>
           </section>
 
-          <hr className="border-white/10" />
+          <hr className="border-line" />
 
           {/* 20 Breaches */}
           <section id="breaches" className="space-y-4 leading-relaxed scroll-mt-28">
@@ -868,7 +868,7 @@ export default function PrivacyPolicy() {
             </p>
           </section>
 
-          <hr className="border-white/10" />
+          <hr className="border-line" />
 
           {/* 21 Privacy by Design */}
           <section id="privacy-by-design" className="space-y-4 leading-relaxed scroll-mt-28">
@@ -902,7 +902,7 @@ export default function PrivacyPolicy() {
             </p>
           </section>
 
-          <hr className="border-white/10" />
+          <hr className="border-line" />
 
           {/* 22 Business Transfers */}
           <section id="business-transfers" className="space-y-4 leading-relaxed scroll-mt-28">
@@ -918,7 +918,7 @@ export default function PrivacyPolicy() {
             </p>
           </section>
 
-          <hr className="border-white/10" />
+          <hr className="border-line" />
 
           {/* 23 Changes */}
           <section id="changes" className="space-y-4 leading-relaxed scroll-mt-28">
@@ -948,7 +948,7 @@ export default function PrivacyPolicy() {
             </p>
           </section>
 
-          <hr className="border-white/10" />
+          <hr className="border-line" />
 
           {/* 24 Governing Framework */}
           <section id="governing-framework" className="space-y-4 leading-relaxed scroll-mt-28">
@@ -970,7 +970,7 @@ export default function PrivacyPolicy() {
             </p>
           </section>
 
-          <hr className="border-white/10" />
+          <hr className="border-line" />
 
           {/* 25 Contact */}
           <section id="contact" className="space-y-6 leading-relaxed scroll-mt-28">
@@ -980,23 +980,23 @@ export default function PrivacyPolicy() {
               processed directly by KusuConsult, please contact:
             </p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="p-6 bg-white/5 border border-white/10 rounded-xl space-y-2">
-                <h4 className="text-white font-bold">Address</h4>
-                <p className="text-sm text-slate-400">
+              <div className="p-6 bg-white/50 border border-line rounded-[4px] space-y-2">
+                <h4 className="text-ink font-bold">Address</h4>
+                <p className="text-sm text-ink/70">
                   No. 23, Nenrot Plaza, Domkat Bali Road
                   <br />
                   Jos, Plateau State, Nigeria
                 </p>
               </div>
-              <div className="p-6 bg-white/5 border border-white/10 rounded-xl space-y-2">
-                <h4 className="text-white font-bold">Email</h4>
+              <div className="p-6 bg-white/50 border border-line rounded-[4px] space-y-2">
+                <h4 className="text-ink font-bold">Email</h4>
                 <a
                   href="mailto:admin@kusuconsult.com"
                   className="text-sm text-primary hover:underline"
                 >
                   admin@kusuconsult.com
                 </a>
-                <p className="text-sm text-slate-400 pt-1">
+                <p className="text-sm text-ink/70 pt-1">
                   <a
                     href="http://www.kusuconsult.com"
                     target="_blank"
@@ -1007,18 +1007,18 @@ export default function PrivacyPolicy() {
                   </a>
                 </p>
               </div>
-              <div className="p-6 bg-white/5 border border-white/10 rounded-xl space-y-2">
-                <h4 className="text-white font-bold">Telephone</h4>
-                <p className="text-sm text-slate-400">+234 703 617 1049</p>
+              <div className="p-6 bg-white/50 border border-line rounded-[4px] space-y-2">
+                <h4 className="text-ink font-bold">Telephone</h4>
+                <p className="text-sm text-ink/70">+234 703 617 1049</p>
               </div>
             </div>
-            <p className="text-sm text-slate-500">
+            <p className="text-sm text-stone">
               When contacting us about a privacy matter, please provide enough information for us
               to understand the nature of your request or concern.
             </p>
           </section>
 
-          <hr className="border-white/10" />
+          <hr className="border-line" />
 
           {/* 26 Complaints */}
           <section id="complaints" className="space-y-4 leading-relaxed scroll-mt-28">
@@ -1039,12 +1039,12 @@ export default function PrivacyPolicy() {
             </p>
           </section>
 
-          <hr className="border-white/10" />
+          <hr className="border-line" />
 
           {/* 27 Final Statement */}
           <section
             id="final"
-            className="p-8 bg-primary/10 border border-primary/20 rounded-2xl space-y-4 leading-relaxed scroll-mt-28"
+            className="p-8 bg-primary/10 border border-primary/20 rounded-[4px] space-y-4 leading-relaxed scroll-mt-28"
           >
             <SectionHeading id="final" number="27" title="Final Statement" />
             <p>
@@ -1057,15 +1057,15 @@ export default function PrivacyPolicy() {
               We therefore seek to maintain privacy and responsible data handling as part of the
               way we design, develop, deploy and support our technology solutions.
             </p>
-            <p className="font-semibold text-white pt-2">
-              KusuConsult — <em className="font-normal text-slate-300">Digital Innovation &amp; Solutions</em>
+            <p className="font-semibold text-ink pt-2">
+              KusuConsult — <em className="font-normal text-ink/80">Digital Innovation &amp; Solutions</em>
             </p>
           </section>
 
         </div>
 
         {/* ── Footer Note ── */}
-        <p className="mt-10 text-center text-xs text-slate-600">
+        <p className="mt-10 text-center text-xs text-stone">
           &copy; {new Date().getFullYear()} KusuConsult. All rights reserved.&nbsp;&nbsp;|&nbsp;&nbsp;Last Updated: August 2026
         </p>
       </div>

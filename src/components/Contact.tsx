@@ -1,142 +1,152 @@
 'use client'
 
-import { motion } from 'framer-motion'
-import { Send, MapPin, Phone, Mail, ArrowRight } from 'lucide-react'
+import { useRef, useState } from 'react'
+import { ArrowUpRight } from 'lucide-react'
+import SectionHeader from './SectionHeader'
+import Reveal from './Reveal'
+import { sendContactEmail } from '@/app/actions/contact'
+
+type Status = { kind: 'idle' } | { kind: 'sending' } | { kind: 'sent' } | { kind: 'error'; message: string }
+
+const details = [
+    { label: 'Email', value: 'admin@kusuconsult.com', href: 'mailto:admin@kusuconsult.com' },
+    { label: 'Phone', value: '+234 703 617 1049', href: 'tel:+2347036171049' },
+    {
+        label: 'Studio',
+        value: 'No. 23, Nenrot Plaza, Domkat Bali Road, Jos, Plateau State, Nigeria',
+    },
+]
+
+const fieldClass =
+    'peer w-full border-0 border-b border-line bg-transparent px-0 pb-3 pt-2 text-[17px] text-ink placeholder:text-stone/60 transition-colors focus:border-ink focus:outline-none focus:ring-0'
+
+function Field({
+    label,
+    name,
+    type = 'text',
+    placeholder,
+    autoComplete,
+}: {
+    label: string
+    name: string
+    type?: string
+    placeholder: string
+    autoComplete?: string
+}) {
+    return (
+        <label className="block">
+            <span className="eyebrow text-stone">{label}</span>
+            <input
+                type={type}
+                name={name}
+                required
+                placeholder={placeholder}
+                autoComplete={autoComplete}
+                className={fieldClass}
+            />
+        </label>
+    )
+}
 
 export default function Contact() {
+    const formRef = useRef<HTMLFormElement>(null)
+    const [status, setStatus] = useState<Status>({ kind: 'idle' })
+
+    async function onSubmit(formData: FormData) {
+        setStatus({ kind: 'sending' })
+        try {
+            const res = await sendContactEmail(formData)
+            if (res.success) {
+                formRef.current?.reset()
+                setStatus({ kind: 'sent' })
+            } else {
+                setStatus({ kind: 'error', message: res.error || 'Your message could not be sent.' })
+            }
+        } catch {
+            setStatus({ kind: 'error', message: 'Something went wrong. Please try again or email us directly.' })
+        }
+    }
+
     return (
-        <section id="contact" className="py-24 px-6 bg-white relative">
-            <div className="max-w-7xl mx-auto">
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6 }}
-                    viewport={{ once: true }}
-                    className="text-center mb-16"
-                >
-                    <h2 className="text-sm font-bold tracking-widest text-primary uppercase mb-3">Get In Touch</h2>
-                    <h3 className="text-3xl md:text-5xl font-bold text-slate-900 mb-6">Let's Start Your Project</h3>
-                    <p className="text-lg text-slate-600 max-w-xl mx-auto">
-                        Ready to transform your business? Contact us today for a free consultation.
-                    </p>
-                </motion.div>
+        <section id="contact" className="scroll-mt-16 bg-paper-deep py-24 md:py-36">
+            <div className="container-site">
+                <SectionHeader
+                    index="04"
+                    label="Get in touch"
+                    title={
+                        <>
+                            Let&rsquo;s start
+                            <br className="hidden md:block" /> <em className="italic">your project.</em>
+                        </>
+                    }
+                    intro="Tell us what you’re planning, where it stands and what success looks like. We’ll get back to you to arrange a free consultation."
+                />
 
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-                    {/* Contact Info */}
-                    <motion.div
-                        initial={{ opacity: 0, x: -30 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.6, delay: 0.2 }}
-                        viewport={{ once: true }}
-                        className="col-span-1 space-y-8"
-                    >
-                        <div className="p-8 bg-slate-50 rounded-2xl border border-slate-100 h-full">
-                            <h4 className="text-xl font-bold text-slate-900 mb-8">Contact Information</h4>
-                            <div className="space-y-8">
-                                <div className="flex items-start space-x-4">
-                                    <div className="w-12 h-12 rounded-lg bg-indigo-100 text-primary flex items-center justify-center shrink-0">
-                                        <Mail className="w-6 h-6" />
-                                    </div>
-                                    <div>
-                                        <p className="text-sm text-slate-500 font-semibold uppercase tracking-wide mb-1">Email Us</p>
-                                        <p className="text-lg text-slate-900 font-medium hover:text-primary transition-colors cursor-pointer">admin@kusuconsult.com</p>
-                                    </div>
+                <div className="mt-16 grid grid-cols-12 gap-x-6 gap-y-16 md:mt-24">
+                    <Reveal className="col-span-12 md:col-span-3">
+                        <dl className="space-y-8">
+                            {details.map((d) => (
+                                <div key={d.label}>
+                                    <dt className="eyebrow text-stone">{d.label}</dt>
+                                    <dd className="mt-2 text-[16px] leading-snug">
+                                        {d.href ? (
+                                            <a href={d.href} className="link-underline">
+                                                {d.value}
+                                            </a>
+                                        ) : (
+                                            d.value
+                                        )}
+                                    </dd>
                                 </div>
-                                <div className="flex items-start space-x-4">
-                                    <div className="w-12 h-12 rounded-lg bg-sky-100 text-sky-600 flex items-center justify-center shrink-0">
-                                        <Phone className="w-6 h-6" />
-                                    </div>
-                                    <div>
-                                        <p className="text-sm text-slate-500 font-semibold uppercase tracking-wide mb-1">Call Us</p>
-                                        <p className="text-lg text-slate-900 font-medium hover:text-sky-600 transition-colors cursor-pointer">+234 703 617 1049</p>
-                                    </div>
-                                </div>
-                                <div className="flex items-start space-x-4">
-                                    <div className="w-12 h-12 rounded-lg bg-pink-100 text-pink-600 flex items-center justify-center shrink-0">
-                                        <MapPin className="w-6 h-6" />
-                                    </div>
-                                    <div>
-                                        <p className="text-sm text-slate-500 font-semibold uppercase tracking-wide mb-1">Visit Us</p>
-                                        <p className="text-lg text-slate-900 font-medium">No.23, Nenrot Plaza, Domkat Bali Road, Jos, Plateau State. Nigeria</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </motion.div>
+                            ))}
+                        </dl>
+                    </Reveal>
 
-                    {/* Contact Form */}
-                    <motion.div
-                        initial={{ opacity: 0, x: 30 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.6, delay: 0.4 }}
-                        viewport={{ once: true }}
-                        className="col-span-1 lg:col-span-2"
-                    >
-                        <form action={async (formData) => {
-                            try {
-                                const { sendContactEmail } = await import('@/app/actions/contact')
-                                const res = await sendContactEmail(formData)
-                                if (res.success) {
-                                    alert('Message sent successfully!')
-                                    ;(document.getElementById('contact-form') as HTMLFormElement | null)?.reset()
-                                } else {
-                                    alert(res.error || 'Failed to send message.')
-                                }
-                            } catch (e) {
-                                alert('An error occurred.')
-                            }
-                        }} id="contact-form" className="space-y-6 bg-white p-8 rounded-2xl shadow-xl border border-slate-100">
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                <div>
-                                    <label className="block text-sm font-semibold text-slate-700 mb-2">Full Name</label>
-                                    <input
-                                        type="text"
-                                        name="name"
-                                        required
-                                        placeholder="John Doe"
-                                        className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
-                                    />
-                                </div>
-                                <div>
-                                    <label className="block text-sm font-semibold text-slate-700 mb-2">Email Address</label>
-                                    <input
-                                        type="email"
-                                        name="email"
-                                        required
-                                        placeholder="john@example.com"
-                                        className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
-                                    />
-                                </div>
-                            </div>
-                            <div>
-                                <label className="block text-sm font-semibold text-slate-700 mb-2">Subject</label>
-                                <input
-                                    type="text"
-                                    name="subject"
-                                    required
-                                    placeholder="Project Inquiry"
-                                    className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
+                    <Reveal delay={0.1} className="col-span-12 md:col-span-8 md:col-start-5 lg:col-span-7 lg:col-start-6">
+                        <form ref={formRef} action={onSubmit} className="space-y-10">
+                            <div className="grid grid-cols-1 gap-10 md:grid-cols-2">
+                                <Field label="Name" name="name" placeholder="Your full name" autoComplete="name" />
+                                <Field
+                                    label="Email"
+                                    name="email"
+                                    type="email"
+                                    placeholder="you@company.com"
+                                    autoComplete="email"
                                 />
                             </div>
-                            <div>
-                                <label className="block text-sm font-semibold text-slate-700 mb-2">Message</label>
+                            <Field label="Subject" name="subject" placeholder="What is this about?" />
+                            <label className="block">
+                                <span className="eyebrow text-stone">Message</span>
                                 <textarea
                                     name="message"
                                     required
-                                    rows={6}
-                                    placeholder="Tell us about your project..."
-                                    className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all resize-none"
+                                    rows={5}
+                                    placeholder="A few lines about the project, timeline and budget"
+                                    className={`${fieldClass} resize-none`}
                                 />
+                            </label>
+
+                            <div className="flex flex-col-reverse items-start justify-between gap-6 pt-2 sm:flex-row sm:items-center">
+                                <p aria-live="polite" className="min-h-[1.5rem] text-[15px]">
+                                    {status.kind === 'sent' && (
+                                        <span className="text-ink">Thank you. Your message is on its way to us.</span>
+                                    )}
+                                    {status.kind === 'error' && <span className="text-[#A33A1E]">{status.message}</span>}
+                                </p>
+                                <button
+                                    type="submit"
+                                    disabled={status.kind === 'sending'}
+                                    className="group inline-flex shrink-0 items-center gap-3 rounded-full bg-ink py-4 pl-7 pr-6 font-medium text-paper transition-colors hover:bg-brand-deep disabled:cursor-wait disabled:opacity-60"
+                                >
+                                    {status.kind === 'sending' ? 'Sending…' : 'Send message'}
+                                    <ArrowUpRight
+                                        className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                                        strokeWidth={1.75}
+                                    />
+                                </button>
                             </div>
-                            <button
-                                type="submit"
-                                className="w-full bg-primary text-white font-bold py-4 rounded-lg hover:bg-indigo-700 shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all flex items-center justify-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed"
-                            >
-                                <span>Send Message</span>
-                                <Send className="w-5 h-5" />
-                            </button>
                         </form>
-                    </motion.div>
+                    </Reveal>
                 </div>
             </div>
         </section>

@@ -1,33 +1,36 @@
 import type { Metadata } from 'next'
-import { Inter, Outfit } from 'next/font/google'
+import { Inter_Tight, Newsreader, IBM_Plex_Mono } from 'next/font/google'
 import './globals.css'
-
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
-const outfit = Outfit({ subsets: ['latin'], variable: '--font-outfit' })
-
-export const metadata: Metadata = {
-  title: 'KusuConsult | Digital Innovation & Solutions',
-  description: 'Transforming businesses with cutting-edge technology, custom software, and strategic consultancy. Welcome to the future.',
-  icons: {
-    icon: '/icon.jpeg',
-  },
-}
 
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
-  return (
-    <html lang="en">
-      <body className={`${inter.variable} ${outfit.variable} font-sans antialiased bg-[#030014] text-white overflow-y-scroll overflow-x-hidden`}>
-        <Navbar />
-        {children}
-        <Footer />
-      </body>
-    </html>
-  )
+const sans = Inter_Tight({ subsets: ['latin'], variable: '--font-sans', display: 'swap' })
+const serif = Newsreader({
+    subsets: ['latin'],
+    variable: '--font-serif',
+    style: ['normal', 'italic'],
+    display: 'swap',
+})
+const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-mono', display: 'swap' })
+
+export const metadata: Metadata = {
+    title: 'KusuConsult — Software for public services, markets and communities',
+    description:
+        'KusuConsult is a software studio in Jos, Nigeria. Since 2017 we have designed and built platforms for government, agriculture, healthcare, commerce and Web3.',
+    icons: {
+        icon: '/icon.jpeg',
+    },
+}
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+    return (
+        <html lang="en" className={`${sans.variable} ${serif.variable} ${mono.variable}`}>
+            <body className="overflow-x-hidden">
+                <Navbar />
+                {children}
+                <Footer />
+            </body>
+        </html>
+    )
 }

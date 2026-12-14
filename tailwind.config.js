@@ -8,29 +8,34 @@ module.exports = {
     theme: {
         extend: {
             colors: {
-                primary: "#4F46E5", // Indigo-600
-                secondary: "#0EA5E9", // Sky-500
-                accent: "#EC4899", // Pink-500
-                dark: "#0F172A", // Slate-900
-                light: "#F8FAFC", // Slate-50
+                ink: {
+                    DEFAULT: "#0F0F0D",
+                    soft: "#1A1A17",
+                },
+                paper: {
+                    DEFAULT: "#F4F2ED",
+                    deep: "#EAE6DD",
+                },
+                line: "#D9D4C8",
+                stone: "#6E6A61",
+                // Taken from the KusuConsult logo.
+                brand: {
+                    DEFAULT: "#1BA6E8",
+                    deep: "#0C75AE",
+                    teal: "#4C9AA6",
+                },
+                primary: "#0C75AE",
             },
             fontFamily: {
-                sans: ["var(--font-inter)", "sans-serif"],
-                display: ["var(--font-outfit)", "sans-serif"],
+                sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+                serif: ["var(--font-serif)", "Georgia", "serif"],
+                mono: ["var(--font-mono)", "ui-monospace", "monospace"],
             },
-            animation: {
-                "fade-in": "fadeIn 0.5s ease-out forwards",
-                "slide-up": "slideUp 0.5s ease-out forwards",
+            letterSpacing: {
+                tightest: "-0.045em",
             },
-            keyframes: {
-                fadeIn: {
-                    "0%": { opacity: "0" },
-                    "100%": { opacity: "1" },
-                },
-                slideUp: {
-                    "0%": { opacity: "0", transform: "translateY(20px)" },
-                    "100%": { opacity: "1", transform: "translateY(0)" },
-                },
+            maxWidth: {
+                site: "88rem",
             },
         },
     },

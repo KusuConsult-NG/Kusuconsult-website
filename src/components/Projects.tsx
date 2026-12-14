@@ -1,160 +1,71 @@
-'use client'
-
-import { motion } from 'framer-motion'
-import {
-    Wheat,
-    Eye,
-    KeyRound,
-    ShoppingBag,
-    Boxes,
-    Headset,
-    HeartPulse,
-    type LucideIcon,
-} from 'lucide-react'
-
-type Project = {
-    name: string
-    category: string
-    description: string
-    icon: LucideIcon
-    color: string
-}
-
-const projects: Project[] = [
-    {
-        name: 'Gonana',
-        category: 'Agricultural Commodity Marketplace',
-        description:
-            'A digital marketplace connecting farmers, aggregators and buyers to trade agricultural commodities with transparency and reach.',
-        icon: Wheat,
-        color: 'from-emerald-500 to-green-600',
-    },
-    {
-        name: 'PlateauEYE',
-        category: 'Citizen Reporting Application',
-        description:
-            'A citizen reporting app that lets residents submit incidents and concerns directly to the responsible authorities.',
-        icon: Eye,
-        color: 'from-sky-500 to-blue-600',
-    },
-    {
-        name: 'Gatekipa',
-        category: 'Access and Community Operations Platform',
-        description:
-            'A platform for managing visitor access, security and day-to-day operations across estates and communities.',
-        icon: KeyRound,
-        color: 'from-amber-500 to-orange-600',
-    },
-    {
-        name: 'Easy Sales Export',
-        category: 'Digital Business Platform',
-        description:
-            'A digital business platform that helps businesses sell, manage orders and reach export markets.',
-        icon: ShoppingBag,
-        color: 'from-fuchsia-500 to-pink-600',
-    },
-    {
-        name: 'DOER DApp',
-        category: 'Decentralised Application',
-        description:
-            'A decentralised application built on blockchain technology for transparent, trustless digital interactions.',
-        icon: Boxes,
-        color: 'from-violet-500 to-purple-600',
-    },
-    {
-        name: 'Plateau State Citizen Contact Centre',
-        category: 'AI-Powered Public Service Platform',
-        description:
-            'An AI-powered contact centre that gives citizens a single point of access to government information and public services.',
-        icon: Headset,
-        color: 'from-indigo-500 to-blue-700',
-    },
-    {
-        name: 'PLASCHEMA Helpline',
-        category: 'AI-Powered Healthcare Support Platform',
-        description:
-            'An AI-powered helpline supporting health insurance enrollees with enquiries, guidance and access to care.',
-        icon: HeartPulse,
-        color: 'from-rose-500 to-red-600',
-    },
-]
+import { ArrowUpRight } from 'lucide-react'
+import Link from 'next/link'
+import SectionHeader from './SectionHeader'
+import Reveal from './Reveal'
+import { projects } from './projectData'
 
 export default function Projects() {
     return (
-        <section id="projects" className="py-24 px-6 bg-slate-900 text-slate-100 relative overflow-hidden">
-            {/* Ambient Background Glows */}
-            <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-3xl -z-0 pointer-events-none" />
-            <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary/10 rounded-full blur-3xl -z-0 pointer-events-none" />
+        <section id="projects" className="scroll-mt-16 bg-ink py-24 text-paper md:py-36">
+            <div className="container-site">
+                <SectionHeader
+                    tone="dark"
+                    index="02"
+                    label="Selected work"
+                    title={
+                        <>
+                            Selected projects and
+                            <br className="hidden md:block" /> <em className="italic text-brand">product experience</em>
+                        </>
+                    }
+                    intro="KusuConsult — platforms we have designed, built and supported across government, healthcare, agriculture, commerce and Web3."
+                />
 
-            <div className="max-w-7xl mx-auto relative z-10">
-                {/* Header */}
-                <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-                    <motion.div
-                        initial={{ opacity: 0, y: 15 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.5 }}
-                        className="inline-flex items-center px-3 py-1 rounded-full bg-primary/10 border border-primary/35 text-xs font-bold uppercase tracking-wider text-indigo-300"
-                    >
-                        <span className="w-1.5 h-1.5 rounded-full bg-primary mr-2 animate-pulse" />
-                        Our Portfolio
-                    </motion.div>
-
-                    <motion.h3
-                        initial={{ opacity: 0, y: 15 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.5, delay: 0.1 }}
-                        className="text-3xl md:text-5xl font-display font-bold tracking-tight text-white"
-                    >
-                        Selected Projects and Product Experience
-                    </motion.h3>
-
-                    <motion.p
-                        initial={{ opacity: 0, y: 15 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.5, delay: 0.2 }}
-                        className="text-lg text-slate-300 leading-relaxed font-medium"
-                    >
-                        KusuConsult
-                    </motion.p>
-                </div>
-
-                {/* Project grid */}
-                <div className="flex flex-wrap justify-center gap-6">
-                    {projects.map((project, index) => {
-                        const Icon = project.icon
-                        return (
-                            <motion.div
-                                key={project.name}
-                                initial={{ opacity: 0, y: 20 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ duration: 0.4, delay: index * 0.05 }}
-                                className="group relative w-full md:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md hover:bg-white/[0.08] hover:border-white/20 transition-all duration-300"
-                            >
-                                <div className="flex items-start gap-4">
-                                    <div
-                                        className={`w-12 h-12 shrink-0 rounded-xl bg-gradient-to-br ${project.color} flex items-center justify-center text-white shadow-lg`}
-                                    >
-                                        <Icon size={22} />
-                                    </div>
-                                    <div className="min-w-0">
-                                        <span className="text-xs font-bold text-slate-500">
-                                            {String(index + 1).padStart(2, '0')}
-                                        </span>
-                                        <h4 className="text-lg font-bold text-white leading-snug">{project.name}</h4>
-                                        <p className="text-xs font-semibold uppercase tracking-wide text-indigo-300 mt-1">
-                                            {project.category}
-                                        </p>
-                                    </div>
+                <ol className="mt-20 md:mt-28">
+                    {projects.map((project, i) => (
+                        <li
+                            key={project.slug}
+                            id={project.slug}
+                            className="group scroll-mt-24 border-t border-paper/15 last:border-b"
+                        >
+                            <Reveal className="grid grid-cols-12 gap-x-6 gap-y-4 py-8 transition-colors duration-300 md:py-11">
+                                <span className="col-span-2 pt-2 font-mono text-[12px] text-paper/40 md:col-span-1">
+                                    {String(i + 1).padStart(2, '0')}
+                                </span>
+                                <div className="col-span-10 md:col-span-5">
+                                    <h3 className="display text-3xl leading-[1.05] transition-colors duration-300 group-hover:text-brand md:text-[2.75rem]">
+                                        {project.name}
+                                    </h3>
                                 </div>
-                                <p className="text-sm text-slate-400 leading-relaxed mt-4">{project.description}</p>
-                            </motion.div>
-                        )
-                    })}
-                </div>
+                                <div className="col-span-10 col-start-3 md:col-span-4 md:col-start-auto">
+                                    <p className="text-[15px] font-medium text-paper">{project.category}</p>
+                                    <p className="mt-2 text-[15px] leading-relaxed text-paper/60">{project.description}</p>
+                                </div>
+                                <div className="col-span-10 col-start-3 md:col-span-2 md:col-start-auto md:text-right">
+                                    <span className="eyebrow inline-block rounded-full border border-paper/20 px-3 py-1 text-paper/70">
+                                        {project.sector}
+                                    </span>
+                                </div>
+                            </Reveal>
+                        </li>
+                    ))}
+                </ol>
+
+                <Reveal className="mt-16 flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+                    <p className="max-w-md text-paper/60">
+                        Want the detail behind any of these? We&rsquo;re happy to walk you through the work.
+                    </p>
+                    <Link
+                        href="/#contact"
+                        className="group inline-flex items-center gap-3 rounded-full bg-paper py-3.5 pl-6 pr-5 font-medium text-ink transition-colors hover:bg-brand"
+                    >
+                        Talk to us about your project
+                        <ArrowUpRight
+                            className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                            strokeWidth={1.75}
+                        />
+                    </Link>
+                </Reveal>
             </div>
         </section>
     )
