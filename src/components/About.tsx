@@ -12,13 +12,6 @@ const values = [
     },
 ]
 
-const founderRoles = [
-    'Founder, KusuConsult',
-    'Web3 and AI strategist',
-    'Project manager',
-    'Technology ecosystem architect',
-]
-
 const initiatives = [
     {
         title: 'Women in Tech & Blockchain',
@@ -99,52 +92,6 @@ export default function About() {
                             </Reveal>
                         ))}
                     </dl>
-                </div>
-
-                {/* Founder */}
-                <div id="founder" className="mt-20 grid scroll-mt-24 grid-cols-12 gap-x-6 gap-y-8 md:mt-28">
-                    <p className="eyebrow col-span-12 text-stone md:col-span-3">Founder and leadership</p>
-                    <Reveal className="col-span-12 rounded-[4px] bg-ink p-8 text-paper md:col-span-9 md:p-12">
-                        <div className="grid grid-cols-1 gap-10 lg:grid-cols-5">
-                            <div className="lg:col-span-2">
-                                <h3 className="display text-4xl leading-none md:text-5xl">Stephen Sunday</h3>
-                                <ul className="mt-6 space-y-1.5 text-[14px] text-paper/60">
-                                    {founderRoles.map((r) => (
-                                        <li key={r}>{r}</li>
-                                    ))}
-                                </ul>
-                                <div className="mt-8 border-t border-paper/15 pt-6">
-                                    <p className="eyebrow text-paper/45">Chairman</p>
-                                    <p className="mt-2 text-[15px] leading-snug">
-                                        Plateau State Association of Technology Companies (PLATEC)
-                                    </p>
-                                </div>
-                            </div>
-                            <div className="space-y-5 text-[16px] leading-relaxed text-paper/75 lg:col-span-3">
-                                <p>
-                                    Stephen Sunday is a technology entrepreneur, software professional and ecosystem
-                                    builder working at the intersection of software development, blockchain, artificial
-                                    intelligence, agriculture and civic infrastructure. He also founded Gonana, an
-                                    agricultural commodity marketplace.
-                                </p>
-                                <p>
-                                    As Chairman of PLATEC, he works to strengthen collaboration among technology
-                                    companies and build partnerships between industry, government, educational
-                                    institutions and development organisations in Plateau State.
-                                </p>
-                                <p>
-                                    A speaker and educator, his engagements include Nigeria Fintech Week and the Global
-                                    Innovation &amp; Leadership Summit 2022, alongside blockchain and DeFi education,
-                                    developer meetups and community training.
-                                </p>
-                                <blockquote className="display border-l-2 border-brand pl-5 text-xl italic leading-snug text-paper">
-                                    Technology should go beyond innovation for its own sake. It should address genuine
-                                    challenges, improve how people work and create opportunities for businesses and
-                                    communities.
-                                </blockquote>
-                            </div>
-                        </div>
-                    </Reveal>
                 </div>
 
                 {/* Community */}

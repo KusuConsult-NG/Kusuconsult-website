@@ -111,8 +111,8 @@ export default function Approach() {
                                 <p className="mt-3 text-[15px] leading-relaxed text-ink/70">{sector.text}</p>
                             </Reveal>
                         ))}
-                        <div className="hidden bg-ink p-7 text-paper md:p-8 lg:flex lg:flex-col lg:justify-between">
-                            <span className="eyebrow text-paper/50">Engagements</span>
+                        <div className="hidden bg-night p-7 text-cream md:p-8 lg:flex lg:flex-col lg:justify-between">
+                            <span className="eyebrow text-cream/50">Engagements</span>
                             <p className="display mt-8 text-2xl leading-tight">
                                 From early ideas to software, system improvement and capacity building.
                             </p>

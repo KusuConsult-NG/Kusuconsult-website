@@ -14,12 +14,12 @@ export default function SectionHeader({
     intro?: ReactNode
     tone?: 'light' | 'dark'
 }) {
-    const muted = tone === 'dark' ? 'text-paper/55' : 'text-stone'
-    const rule = tone === 'dark' ? 'border-paper/15' : 'border-line'
+    const muted = tone === 'dark' ? 'text-cream/55' : 'text-stone'
+    const rule = tone === 'dark' ? 'border-cream/15' : 'border-line'
     return (
         <div className={`grid grid-cols-12 gap-x-6 gap-y-8 border-t pt-6 ${rule}`}>
             <div className={`col-span-12 md:col-span-3 eyebrow ${muted}`}>
-                <span className={tone === 'dark' ? 'text-paper' : 'text-ink'}>{index}</span>
+                <span className={tone === 'dark' ? 'text-cream' : 'text-ink'}>{index}</span>
                 <span className="mx-2">/</span>
                 {label}
             </div>

@@ -9,14 +9,14 @@ export type Project = {
 }
 
 // Content follows the KusuConsult company profile. The profile notes that selected work includes
-// founder-led ventures and product initiatives, and not all items are direct client contracts.
+// ventures and product initiatives, and not all items are direct client contracts.
 export const projects: Project[] = [
     {
         slug: 'gonana',
         name: 'Gonana',
         category: 'Agricultural commodity marketplace',
         sector: 'Agriculture',
-        status: 'Founder-led venture',
+        status: 'Agritech venture',
         description:
             'An agritech venture that improves market access for agricultural producers and connects farmers with buyers, reducing the disadvantages smallholders face when dealing with intermediaries.',
         highlights: ['Farmer profiles', 'Commodity listings', 'Buyer discovery', 'Logistics coordination'],

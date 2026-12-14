@@ -3,6 +3,16 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    color-scheme: dark;
+    --paper: 43 42 39; /* page background */
+    --paper-deep: 52 51 47; /* raised surfaces */
+    --ink: 236 232 223; /* main text */
+    --line: 72 70 66; /* hairlines */
+    --stone: 168 163 153; /* muted text */
+    --brand-deep: 110 196 240; /* accent on dark */
+  }
+
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
