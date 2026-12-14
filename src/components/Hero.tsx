@@ -6,10 +6,10 @@ import { ArrowUpRight, ArrowDown } from 'lucide-react'
 import { projects } from './projectData'
 
 const facts = [
-    { label: 'Founded', value: '2017' },
-    { label: 'Studio', value: 'Jos, Plateau State' },
-    { label: 'Sectors', value: 'Government, health, agriculture, commerce, Web3' },
-    { label: 'Engagements', value: 'Strategy, design, engineering, support' },
+    { label: 'Founded', value: '2017, by Stephen Sunday' },
+    { label: 'Registered', value: 'RC 1864177' },
+    { label: 'Studio', value: 'Jos, Plateau State, Nigeria' },
+    { label: 'Sectors', value: 'Public sector, agriculture, SMEs, fintech and Web3, education' },
 ]
 
 export default function Hero() {
@@ -28,7 +28,7 @@ export default function Hero() {
                     {...rise(0)}
                     className="eyebrow flex flex-wrap justify-between gap-y-2 border-b border-line py-5 text-stone"
                 >
-                    <span>Software studio</span>
+                    <span>Technology consultancy</span>
                     <span className="hidden sm:inline">Jos — Nigeria</span>
                     <span>Est. 2017</span>
                 </motion.div>
@@ -36,7 +36,7 @@ export default function Hero() {
                 {/* Headline */}
                 <motion.h1
                     {...rise(0.08)}
-                    className="display pb-10 pt-14 text-[3.1rem] leading-[0.98] sm:text-7xl md:pt-20 lg:text-[7.5rem] xl:text-[8.75rem]"
+                    className="display pb-10 pt-12 text-[2.35rem] leading-[1.02] sm:text-6xl md:pt-16 lg:text-[5.25rem] xl:text-[6rem]"
                 >
                     We build the software
                     <br className="hidden md:block" /> public services
@@ -47,9 +47,9 @@ export default function Hero() {
                 <div className="grid grid-cols-12 gap-x-6 gap-y-12 pb-20 md:pb-28">
                     <motion.div {...rise(0.2)} className="col-span-12 lg:col-span-6 lg:col-start-1">
                         <p className="max-w-xl text-lg leading-relaxed text-ink/75 md:text-xl">
-                            KusuConsult is a product studio in Jos, Nigeria. We plan, design and engineer platforms for
-                            state agencies, health insurers, farmers&rsquo; markets and growing businesses, and we support
-                            them long after launch.
+                            KusuConsult is a technology development and digital innovation consultancy. We turn
+                            complex technology into practical, reliable solutions for businesses, public institutions
+                            and communities, from the first conversation to adoption and beyond.
                         </p>
                         <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
                             <Link

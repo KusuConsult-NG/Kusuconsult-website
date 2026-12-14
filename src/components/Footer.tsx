@@ -4,12 +4,20 @@ import { Wordmark } from './Navbar'
 const navigate = [
     { name: 'Services', href: '/#services' },
     { name: 'Work', href: '/#projects' },
+    { name: 'Approach', href: '/#approach' },
     { name: 'Studio', href: '/#about' },
     { name: 'Contact', href: '/#contact' },
     { name: 'Privacy policy', href: '/privacy-policy' },
 ]
 
-const services = ['Product engineering', 'Strategy and consulting', 'AI and blockchain', 'Quality and security']
+const services = [
+    'Custom software',
+    'Digital transformation',
+    'AI and data',
+    'Blockchain and Web3',
+    'Civic technology',
+    'Training and ecosystem',
+]
 
 export default function Footer() {
     return (
@@ -19,8 +27,8 @@ export default function Footer() {
                     <div className="col-span-2 md:col-span-5">
                         <Wordmark tone="light" />
                         <p className="mt-6 max-w-xs text-[15px] leading-relaxed text-paper/55">
-                            A software studio in Jos, Nigeria, building platforms for public services, markets and
-                            communities since 2017.
+                            Practical technology. Thoughtful delivery. Meaningful impact. A technology consultancy in
+                            Jos, Nigeria, since 2017.
                         </p>
                     </div>
 
@@ -68,7 +76,7 @@ export default function Footer() {
                 </div>
 
                 <div className="eyebrow flex flex-col justify-between gap-3 border-t border-paper/15 pt-8 text-paper/45 sm:flex-row">
-                    <span>&copy; {new Date().getFullYear()} KusuConsult. All rights reserved.</span>
+                    <span>&copy; {new Date().getFullYear()} KusuConsult. RC 1864177. All rights reserved.</span>
                     <span>Jos — Nigeria</span>
                 </div>
             </div>

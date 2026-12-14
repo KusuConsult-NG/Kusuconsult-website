@@ -15,6 +15,7 @@ const details = [
         label: 'Studio',
         value: 'No. 23, Nenrot Plaza, Domkat Bali Road, Jos, Plateau State, Nigeria',
     },
+    { label: 'Registered', value: 'RC 1864177' },
 ]
 
 const fieldClass =
@@ -68,10 +69,10 @@ export default function Contact() {
     }
 
     return (
-        <section id="contact" className="scroll-mt-16 bg-paper-deep py-24 md:py-36">
+        <section id="contact" className="scroll-mt-16 py-24 md:py-36">
             <div className="container-site">
                 <SectionHeader
-                    index="04"
+                    index="05"
                     label="Get in touch"
                     title={
                         <>
@@ -79,7 +80,7 @@ export default function Contact() {
                             <br className="hidden md:block" /> <em className="italic">your project.</em>
                         </>
                     }
-                    intro="Tell us what you’re planning, where it stands and what success looks like. We’ll get back to you to arrange a free consultation."
+                    intro="We welcome conversations with businesses, government institutions, development organisations, technology companies and educational institutions. Tell us what you’re planning and we’ll arrange a free consultation."
                 />
 
                 <div className="mt-16 grid grid-cols-12 gap-x-6 gap-y-16 md:mt-24">
