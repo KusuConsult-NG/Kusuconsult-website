@@ -19,7 +19,7 @@ module.exports = {
                 line: "rgb(var(--line) / <alpha-value>)",
                 stone: "rgb(var(--stone) / <alpha-value>)",
                 // Fixed tones for sections that are always dark.
-                night: "#0D0D0C",
+                night: "#232220",
                 cream: "#ECE8DF",
                 // Taken from the KusuConsult logo.
                 brand: {
