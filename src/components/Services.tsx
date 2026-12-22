@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { services } from '@/content/site'
 
 export default function Services() {
@@ -15,6 +16,16 @@ export default function Services() {
                         <div key={service.title} className="max-w-[60ch] sm:first:col-span-2">
                             <dt className="heading-item">{service.title}</dt>
                             <dd className="mt-2 leading-relaxed text-muted">{service.text}</dd>
+                            {service.href && (
+                                <dd className="mt-3">
+                                    <Link
+                                        href={service.href}
+                                        className="font-medium text-brand-deep underline underline-offset-4 hover:text-ink"
+                                    >
+                                        More about {service.title === 'AI and data' ? 'AI solutions' : 'software development'}
+                                    </Link>
+                                </dd>
+                            )}
                         </div>
                     ))}
                 </dl>

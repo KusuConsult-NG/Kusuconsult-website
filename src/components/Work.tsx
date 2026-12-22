@@ -1,66 +1,19 @@
-import type { ReactNode } from 'react'
 import { featuredProjects, projects } from '@/content/projects'
 
-const cases = [
-    { request: 'Water supply', source: 'Phone, Hausa', status: 'Callback due' },
-    { request: 'Road repair', source: 'WhatsApp, English', status: 'Assigned' },
-    { request: 'Waste collection', source: 'Phone, Pidgin', status: 'Closed' },
-]
-
-function CaseList() {
+function Featured({ project }: { project: (typeof featuredProjects)[keyof typeof featuredProjects] }) {
     return (
-        <div className="w-full rounded-control border border-line bg-page">
-            <p className="border-b border-line px-5 py-3.5 text-sm font-semibold">Citizen requests</p>
-            <ul className="divide-y divide-line">
-                {cases.map((item) => (
-                    <li key={item.request} className="flex items-center justify-between gap-4 px-5 py-3">
-                        <span>
-                            <span className="block text-[15px] font-medium">{item.request}</span>
-                            <span className="block text-sm text-muted">{item.source}</span>
-                        </span>
-                        <span className="shrink-0 text-sm font-medium text-brand-deep">{item.status}</span>
-                    </li>
-                ))}
-            </ul>
-        </div>
-    )
-}
-
-function Chat() {
-    return (
-        <div className="flex w-full flex-col gap-3 text-[15px] leading-snug">
-            <p lang="pcm" className="max-w-[80%] self-end rounded-panel rounded-br-sm bg-ink px-4 py-3 text-white">
-                Abeg, which hospital I fit use for my plan?
-            </p>
-            <p
-                lang="pcm"
-                className="max-w-[80%] self-start rounded-panel rounded-bl-sm border border-line bg-page px-4 py-3"
-            >
-                I go check am for you. Which local government you dey?
-            </p>
-            <p lang="pcm" className="max-w-[80%] self-end rounded-panel rounded-br-sm bg-ink px-4 py-3 text-white">
-                Jos North
-            </p>
-        </div>
-    )
-}
-
-function Featured({
-    project,
-    children,
-}: {
-    project: (typeof featuredProjects)[keyof typeof featuredProjects]
-    children: ReactNode
-}) {
-    return (
-        <article id={project.slug} className="flex flex-col">
-            <figure className="flex flex-col rounded-panel bg-mist p-6 sm:px-10 md:h-[352px]">
-                <div className="flex flex-1 items-center">{children}</div>
-                <figcaption className="mt-5 text-sm text-muted">Illustration with example data</figcaption>
-            </figure>
-            <h3 className="mt-7 text-2xl font-semibold leading-tight tracking-[-0.02em]">{project.name}</h3>
+        <article id={project.slug} className="flex flex-col rounded-panel border border-line p-6 sm:p-9">
+            <h3 className="text-2xl font-semibold leading-tight tracking-[-0.02em]">{project.name}</h3>
             <p className="mt-2 font-medium text-brand-deep">{project.status}</p>
-            <p className="mt-3 max-w-[60ch] leading-relaxed text-muted">{project.description}</p>
+            <p className="mb-8 mt-4 leading-relaxed text-muted">{project.description}</p>
+            <dl className="mt-auto divide-y divide-line border-t border-line">
+                {project.facts.map((fact) => (
+                    <div key={fact.label} className="grid grid-cols-[6.5rem_1fr] gap-4 py-3.5 last:pb-0">
+                        <dt className="text-muted">{fact.label}</dt>
+                        <dd className="font-medium">{fact.value}</dd>
+                    </div>
+                ))}
+            </dl>
         </article>
     )
 }
@@ -77,13 +30,9 @@ export default function Work() {
                     </p>
                 </div>
 
-                <div className="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-2">
-                    <Featured project={featuredProjects.contactCentre}>
-                        <CaseList />
-                    </Featured>
-                    <Featured project={featuredProjects.plaschema}>
-                        <Chat />
-                    </Featured>
+                <div className="mt-12 grid gap-6 md:grid-cols-2">
+                    <Featured project={featuredProjects.contactCentre} />
+                    <Featured project={featuredProjects.plaschema} />
                 </div>
 
                 <ul className="mt-16 divide-y divide-line border-y border-line">

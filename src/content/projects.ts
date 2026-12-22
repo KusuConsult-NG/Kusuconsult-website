@@ -9,6 +9,11 @@ export const featuredProjects = {
         status: 'AI platform for government',
         description:
             'Citizens call or send a WhatsApp message in English, Hausa or Nigerian Pidgin to get government information or register a complaint. Staff follow up through callbacks and case management.',
+        facts: [
+            { label: 'Languages', value: 'English, Hausa and Nigerian Pidgin' },
+            { label: 'Channels', value: 'Telephone and WhatsApp' },
+            { label: 'For staff', value: 'Callbacks and case management' },
+        ],
     },
     plaschema: {
         slug: 'plaschema-helpline',
@@ -16,6 +21,11 @@ export const featuredProjects = {
         status: 'AI platform for healthcare',
         description:
             'A voice and WhatsApp assistant for the Plateau State Contributory Healthcare Management Agency. It helps enrollees in all 17 local government areas with enrolment, plans, facilities, ID cards and appointments.',
+        facts: [
+            { label: 'Coverage', value: 'All 17 local government areas' },
+            { label: 'Channels', value: 'Voice and WhatsApp' },
+            { label: 'Answers', value: 'Drawn from an approved knowledge base' },
+        ],
     },
 }
 

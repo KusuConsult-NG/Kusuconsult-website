@@ -1,7 +1,8 @@
 import React from 'react';
 
 export const metadata = {
-  title: 'Privacy Policy | KusuConsult',
+  title: 'Privacy Policy',
+  alternates: { canonical: '/privacy-policy' },
   description:
     'KusuConsult Master Privacy Policy — learn how we collect, use, store, protect and process personal data across our technology ecosystem.',
 };
