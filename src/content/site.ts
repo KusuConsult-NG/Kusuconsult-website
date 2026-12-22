@@ -32,7 +32,7 @@ export const services = [
     },
     {
         title: 'Blockchain and Web3',
-        text: 'Decentralised applications and smart contracts for practical needs in trade, finance and agriculture.',
+        text: 'Decentralised applications and smart contracts for practical needs in trade, finance and agriculture, backed by seven years of Web3 work.',
     },
     {
         title: 'Product and project management',
