@@ -1,123 +1,81 @@
-'use client'
-
 import Link from 'next/link'
-import { motion, useReducedMotion } from 'framer-motion'
-import { ArrowUpRight, ArrowDown } from 'lucide-react'
-import { projects } from './projectData'
 
-const facts = [
-    { label: 'Founded', value: '2017' },
-    { label: 'Registered', value: 'RC 1864177' },
-    { label: 'Studio', value: 'Jos, Plateau State, Nigeria' },
-    { label: 'Sectors', value: 'Public sector, agriculture, SMEs, fintech and Web3, education' },
+const record = [
+    { label: 'Request', value: 'Water supply' },
+    { label: 'Language', value: 'Hausa' },
+    { label: 'Next step', value: 'Staff callback' },
 ]
 
-export default function Hero() {
-    const reduce = useReducedMotion()
-    const rise = (delay: number) => ({
-        initial: reduce ? false : { opacity: 0, y: 18 },
-        animate: { opacity: 1, y: 0 },
-        transition: { duration: 0.9, delay, ease: [0.22, 1, 0.36, 1] as const },
-    })
-
+function Line({ who, hausa, english }: { who: string; hausa: string; english: string }) {
     return (
-        <section className="relative pt-[72px]">
-            <div className="container-site">
-                {/* Meta row */}
-                <motion.div
-                    {...rise(0)}
-                    className="eyebrow flex flex-wrap justify-between gap-y-2 border-b border-line py-5 text-stone"
-                >
-                    <span>Technology consultancy</span>
-                    <span className="hidden sm:inline">Jos — Nigeria</span>
-                    <span>Est. 2017</span>
-                </motion.div>
+        <div>
+            <p className="text-sm text-night-muted">{who}</p>
+            <p lang="ha" className="mt-1 text-lg font-medium leading-snug md:text-xl">
+                {hausa}
+            </p>
+            <p className="mt-1 text-[15px] text-night-muted">{english}</p>
+        </div>
+    )
+}
 
-                {/* Headline */}
-                <motion.h1
-                    {...rise(0.08)}
-                    className="display pb-10 pt-12 text-[2.35rem] leading-[1.02] sm:text-6xl md:pt-16 lg:text-[5.25rem] xl:text-[6rem]"
-                >
-                    We build the software
-                    <br className="hidden md:block" /> public services
-                    <br className="hidden md:block" /> and markets{' '}
-                    <em className="italic text-brand-deep">run&nbsp;on.</em>
-                </motion.h1>
-
-                <div className="grid grid-cols-12 gap-x-6 gap-y-12 pb-20 md:pb-28">
-                    <motion.div {...rise(0.2)} className="col-span-12 lg:col-span-6 lg:col-start-1">
-                        <p className="max-w-xl text-lg leading-relaxed text-ink/75 md:text-xl">
-                            KusuConsult is a technology development and digital innovation consultancy. We turn
-                            complex technology into practical, reliable solutions for businesses, public institutions
-                            and communities, from the first conversation to adoption and beyond.
-                        </p>
-                        <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-                            <Link
-                                href="/#contact"
-                                className="group inline-flex items-center gap-3 rounded-full bg-ink py-3.5 pl-6 pr-5 font-medium text-paper transition-colors hover:bg-brand-deep"
-                            >
-                                Start a project
-                                <ArrowUpRight
-                                    className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                                    strokeWidth={1.75}
-                                />
-                            </Link>
-                            <Link
-                                href="/#projects"
-                                className="group inline-flex items-center gap-2 font-medium text-ink"
-                            >
-                                <span className="link-underline">See selected work</span>
-                                <ArrowDown
-                                    className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5"
-                                    strokeWidth={1.75}
-                                />
-                            </Link>
-                        </div>
-                    </motion.div>
-
-                    {/* Work index */}
-                    <motion.div {...rise(0.3)} className="col-span-12 lg:col-span-5 lg:col-start-8">
-                        <div className="rounded-[4px] bg-night p-6 ring-1 ring-line text-cream md:p-8">
-                            <div className="eyebrow flex justify-between text-cream/50">
-                                <span>Selected work</span>
-                                <span>{String(projects.length).padStart(2, '0')}</span>
-                            </div>
-                            <ol className="mt-6">
-                                {projects.map((p, i) => (
-                                    <li key={p.name} className="border-t border-cream/10 first:border-t-0">
-                                        <Link
-                                            href={`/#${p.slug}`}
-                                            className="group flex items-baseline gap-4 py-2.5 text-[15px]"
-                                        >
-                                            <span className="font-mono text-[11px] text-cream/40">
-                                                {String(i + 1).padStart(2, '0')}
-                                            </span>
-                                            <span className="flex-1 truncate text-cream/85 transition-colors group-hover:text-cream">
-                                                {p.name}
-                                            </span>
-                                            <span className="hidden text-[13px] text-cream/40 sm:inline">{p.sector}</span>
-                                        </Link>
-                                    </li>
-                                ))}
-                            </ol>
-                        </div>
-                    </motion.div>
+/** Shows what the work does: a spoken request in Hausa becomes a case someone can act on. */
+function CallExample() {
+    return (
+        <figure>
+            <div className="overflow-hidden rounded-panel border border-night-line bg-night-raised">
+                <div className="space-y-7 p-6 md:p-8">
+                    <Line
+                        who="Caller"
+                        hausa="Ba mu da ruwa a unguwarmu tun jiya."
+                        english="We have had no water in our area since yesterday."
+                    />
+                    <Line
+                        who="Assistant"
+                        hausa="Mun gode. A wace unguwa kuke?"
+                        english="Thank you. Which area are you in?"
+                    />
                 </div>
-
-                {/* Facts */}
-                <dl className="grid grid-cols-2 border-t border-line lg:grid-cols-4">
-                    {facts.map((f, i) => (
-                        <div
-                            key={f.label}
-                            className={`py-6 pr-6 ${i % 2 === 1 ? 'pl-6 border-l border-line' : ''} ${
-                                i === 2 ? 'border-t border-line lg:border-t-0 lg:border-l lg:pl-6' : ''
-                            } ${i === 3 ? 'border-t border-line lg:border-t-0' : ''}`}
-                        >
-                            <dt className="eyebrow text-stone">{f.label}</dt>
-                            <dd className="mt-3 text-[15px] leading-snug text-ink">{f.value}</dd>
+                <dl className="grid grid-cols-3 gap-4 bg-brand px-6 py-5 text-ink md:px-8">
+                    {record.map((item) => (
+                        <div key={item.label}>
+                            <dt className="text-sm">{item.label}</dt>
+                            <dd className="mt-0.5 font-semibold leading-snug">{item.value}</dd>
                         </div>
                     ))}
                 </dl>
+            </div>
+            <figcaption className="mt-4 text-sm text-night-muted">
+                Example of a call to an AI contact centre, and the case it creates.
+            </figcaption>
+        </figure>
+    )
+}
+
+export default function Hero() {
+    return (
+        <section className="on-dark bg-night text-white">
+            <div className="container-site grid items-center gap-14 py-16 md:py-24 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
+                <div>
+                    <h1 className="text-[2.5rem] font-semibold leading-[1.06] tracking-[-0.03em] sm:text-5xl lg:text-[3.5rem]">
+                        We build the software public services and markets run on.
+                    </h1>
+                    <p className="mt-6 max-w-lg text-lg leading-relaxed text-night-muted">
+                        KusuConsult is a technology consultancy in Jos, Nigeria. Since 2017 we have designed, built
+                        and supported digital products for institutions, businesses and communities.
+                    </p>
+                    <div className="mt-9 flex flex-wrap gap-3">
+                        <Link href="/#contact" className="button bg-brand text-ink hover:bg-brand-light">
+                            Start a project
+                        </Link>
+                        <Link
+                            href="/#work"
+                            className="button border border-night-muted/60 hover:border-white hover:bg-night-raised"
+                        >
+                            See our work
+                        </Link>
+                    </div>
+                </div>
+                <CallExample />
             </div>
         </section>
     )

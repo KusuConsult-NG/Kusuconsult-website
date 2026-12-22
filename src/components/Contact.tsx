@@ -1,50 +1,16 @@
 'use client'
 
-import { useRef, useState } from 'react'
-import { ArrowUpRight } from 'lucide-react'
-import SectionHeader from './SectionHeader'
-import Reveal from './Reveal'
+import { useRef, useState, type InputHTMLAttributes } from 'react'
+import { company } from '@/content/site'
 import { sendContactEmail } from '@/app/actions/contact'
 
 type Status = { kind: 'idle' } | { kind: 'sending' } | { kind: 'sent' } | { kind: 'error'; message: string }
 
-const details = [
-    { label: 'Email', value: 'admin@kusuconsult.com', href: 'mailto:admin@kusuconsult.com' },
-    { label: 'Phone', value: '+234 703 617 1049', href: 'tel:+2347036171049' },
-    {
-        label: 'Studio',
-        value: 'No. 23, Nenrot Plaza, Domkat Bali Road, Jos, Plateau State, Nigeria',
-    },
-    { label: 'Registered', value: 'RC 1864177' },
-]
-
-const fieldClass =
-    'peer w-full border-0 border-b border-line bg-transparent px-0 pb-3 pt-2 text-[17px] text-ink placeholder:text-stone/60 transition-colors focus:border-ink focus:outline-none focus:ring-0'
-
-function Field({
-    label,
-    name,
-    type = 'text',
-    placeholder,
-    autoComplete,
-}: {
-    label: string
-    name: string
-    type?: string
-    placeholder: string
-    autoComplete?: string
-}) {
+function Field({ label, ...input }: { label: string } & InputHTMLAttributes<HTMLInputElement>) {
     return (
-        <label className="block">
-            <span className="eyebrow text-stone">{label}</span>
-            <input
-                type={type}
-                name={name}
-                required
-                placeholder={placeholder}
-                autoComplete={autoComplete}
-                className={fieldClass}
-            />
+        <label className="block text-[15px] font-medium">
+            {label}
+            <input required className="field font-normal" {...input} />
         </label>
     )
 }
@@ -68,87 +34,69 @@ export default function Contact() {
         }
     }
 
+    const link = 'font-medium text-ink underline decoration-line decoration-2 underline-offset-4 hover:decoration-brand'
+
     return (
-        <section id="contact" className="scroll-mt-16 py-24 md:py-36">
-            <div className="container-site">
-                <SectionHeader
-                    index="05"
-                    label="Get in touch"
-                    title={
-                        <>
-                            Let&rsquo;s start
-                            <br className="hidden md:block" /> <em className="italic">your project.</em>
-                        </>
-                    }
-                    intro="We welcome conversations with businesses, government institutions, development organisations, technology companies and educational institutions. Tell us what you’re planning and we’ll arrange a free consultation."
-                />
-
-                <div className="mt-16 grid grid-cols-12 gap-x-6 gap-y-16 md:mt-24">
-                    <Reveal className="col-span-12 md:col-span-3">
-                        <dl className="space-y-8">
-                            {details.map((d) => (
-                                <div key={d.label}>
-                                    <dt className="eyebrow text-stone">{d.label}</dt>
-                                    <dd className="mt-2 text-[16px] leading-snug">
-                                        {d.href ? (
-                                            <a href={d.href} className="link-underline">
-                                                {d.value}
-                                            </a>
-                                        ) : (
-                                            d.value
-                                        )}
-                                    </dd>
-                                </div>
-                            ))}
-                        </dl>
-                    </Reveal>
-
-                    <Reveal delay={0.1} className="col-span-12 md:col-span-8 md:col-start-5 lg:col-span-7 lg:col-start-6">
-                        <form ref={formRef} action={onSubmit} className="space-y-10">
-                            <div className="grid grid-cols-1 gap-10 md:grid-cols-2">
-                                <Field label="Name" name="name" placeholder="Your full name" autoComplete="name" />
-                                <Field
-                                    label="Email"
-                                    name="email"
-                                    type="email"
-                                    placeholder="you@company.com"
-                                    autoComplete="email"
-                                />
-                            </div>
-                            <Field label="Subject" name="subject" placeholder="What is this about?" />
-                            <label className="block">
-                                <span className="eyebrow text-stone">Message</span>
-                                <textarea
-                                    name="message"
-                                    required
-                                    rows={5}
-                                    placeholder="A few lines about the project, timeline and budget"
-                                    className={`${fieldClass} resize-none`}
-                                />
-                            </label>
-
-                            <div className="flex flex-col-reverse items-start justify-between gap-6 pt-2 sm:flex-row sm:items-center">
-                                <p aria-live="polite" className="min-h-[1.5rem] text-[15px]">
-                                    {status.kind === 'sent' && (
-                                        <span className="text-ink">Thank you. Your message is on its way to us.</span>
-                                    )}
-                                    {status.kind === 'error' && <span className="text-[#F08A6C]">{status.message}</span>}
-                                </p>
-                                <button
-                                    type="submit"
-                                    disabled={status.kind === 'sending'}
-                                    className="group inline-flex shrink-0 items-center gap-3 rounded-full bg-ink py-4 pl-7 pr-6 font-medium text-paper transition-colors hover:bg-brand-deep disabled:cursor-wait disabled:opacity-60"
-                                >
-                                    {status.kind === 'sending' ? 'Sending…' : 'Send message'}
-                                    <ArrowUpRight
-                                        className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                                        strokeWidth={1.75}
-                                    />
-                                </button>
-                            </div>
-                        </form>
-                    </Reveal>
+        <section id="contact" className="section bg-mist">
+            <div className="container-site grid gap-x-16 gap-y-12 lg:grid-cols-2">
+                <div>
+                    <h2 className="heading-section">Tell us what you&rsquo;re planning</h2>
+                    <p className="mt-5 max-w-md text-lg leading-relaxed text-muted">
+                        Send a few lines about the project and we&rsquo;ll arrange a free consultation.
+                    </p>
+                    <address className="mt-8 space-y-3 text-lg not-italic text-muted">
+                        <p>
+                            <a href={`mailto:${company.email}`} className={link}>
+                                {company.email}
+                            </a>
+                        </p>
+                        <p>
+                            <a href={company.phone.href} className={link}>
+                                {company.phone.label}
+                            </a>
+                        </p>
+                        <p className="pt-2 text-base leading-relaxed">
+                            {company.address[0]}
+                            <br />
+                            {company.address[1]}
+                        </p>
+                    </address>
                 </div>
+
+                <form
+                    ref={formRef}
+                    action={onSubmit}
+                    className="space-y-5 rounded-panel border border-line bg-page p-6 sm:p-8"
+                >
+                    <div className="grid gap-5 sm:grid-cols-2">
+                        <Field label="Name" name="name" autoComplete="name" />
+                        <Field label="Email" name="email" type="email" autoComplete="email" />
+                    </div>
+                    <Field label="Subject" name="subject" />
+                    <label className="block text-[15px] font-medium">
+                        Message
+                        <textarea
+                            name="message"
+                            required
+                            rows={5}
+                            placeholder="What you need, when you need it and your budget if you have one"
+                            className="field resize-y font-normal"
+                        />
+                    </label>
+                    <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+                        <button
+                            type="submit"
+                            disabled={status.kind === 'sending'}
+                            className="button shrink-0 bg-ink text-white hover:bg-brand-deep disabled:cursor-wait disabled:opacity-60"
+                        >
+                            {status.kind === 'sending' ? 'Sending…' : 'Send message'}
+                        </button>
+                        <p aria-live="polite" className="text-[15px] font-medium">
+                            {status.kind === 'sent' && 'Thank you. Your message has been sent.'}
+                            {status.kind === 'error' && <span className="text-danger">{status.message}</span>}
+                        </p>
+                    </div>
+                </form>
             </div>
         </section>
     )
