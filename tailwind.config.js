@@ -1,6 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-    content: ['./src/components/**/*.{ts,tsx}', './src/app/**/*.{ts,tsx}'],
+    content: ['./src/components/**/*.{ts,tsx}', './src/app/**/*.{ts,tsx}', './src/content/**/*.ts'],
     theme: {
         extend: {
             colors: {
@@ -17,8 +17,8 @@ module.exports = {
                 danger: '#B3261E',
             },
             fontFamily: { sans: ['var(--font-sans)', 'system-ui', 'sans-serif'] },
-            maxWidth: { site: '76rem' },
-            borderRadius: { control: '6px', panel: '12px' },
+            maxWidth: { site: '80rem' },
+            borderRadius: { control: '8px', panel: '20px' },
         },
     },
     plugins: [],

@@ -1,55 +1,52 @@
-import { featuredProjects, projects } from '@/content/projects'
+import { projects } from '@/content/projects'
+import ProjectArt from './ProjectArt'
 
-function Featured({ project }: { project: (typeof featuredProjects)[keyof typeof featuredProjects] }) {
-    return (
-        <article id={project.slug} className="flex flex-col rounded-panel border border-line p-6 sm:p-9">
-            <h3 className="text-2xl font-semibold leading-tight tracking-[-0.02em]">{project.name}</h3>
-            <p className="mt-2 font-medium text-brand-deep">{project.status}</p>
-            <p className="mb-8 mt-4 leading-relaxed text-muted">{project.description}</p>
-            <dl className="mt-auto divide-y divide-line border-t border-line">
-                {project.facts.map((fact) => (
-                    <div key={fact.label} className="grid grid-cols-[6.5rem_1fr] gap-4 py-3.5 last:pb-0">
-                        <dt className="text-muted">{fact.label}</dt>
-                        <dd className="font-medium">{fact.value}</dd>
-                    </div>
-                ))}
-            </dl>
-        </article>
-    )
-}
+const [lead, ...others] = projects
 
 export default function Work() {
     return (
         <section id="work" className="section">
             <div className="container-site">
-                <div className="max-w-2xl">
-                    <h2 className="heading-section">Selected work</h2>
-                    <p className="mt-5 text-lg leading-relaxed text-muted">
-                        Platforms, ventures and product initiatives across government, healthcare, agriculture and
-                        commerce. More samples are available on request.
-                    </p>
-                </div>
+                <h2 className="heading-section max-w-4xl">
+                    Selected work, from a state contact centre to a farmers&rsquo; marketplace.
+                </h2>
 
-                <div className="mt-12 grid gap-6 md:grid-cols-2">
-                    <Featured project={featuredProjects.contactCentre} />
-                    <Featured project={featuredProjects.plaschema} />
-                </div>
+                <article
+                    id={lead.slug}
+                    className={`mt-12 grid items-center overflow-hidden rounded-panel text-ink md:grid-cols-[1.5fr_1fr] ${lead.panel}`}
+                >
+                    <div className="p-7 sm:p-10">
+                        <h3 className="text-[1.75rem] font-medium leading-[1.1] tracking-[-0.025em] md:text-4xl">
+                            {lead.name}
+                        </h3>
+                        <p className="mt-2 font-medium">{lead.status}</p>
+                        <p className="mt-4 max-w-[54ch] leading-relaxed md:text-lg">{lead.description}</p>
+                    </div>
+                    <ProjectArt
+                        slug={lead.slug}
+                        className="order-first h-44 w-full pt-5 md:order-none md:h-72 md:py-5 md:pr-6"
+                        fit="meet"
+                    />
+                </article>
 
-                <ul className="mt-16 divide-y divide-line border-y border-line">
-                    {projects.map((project) => (
-                        <li
+                <div className="mt-12 grid gap-x-12 gap-y-10 lg:grid-cols-2">
+                    {others.map((project) => (
+                        <article
                             key={project.slug}
                             id={project.slug}
-                            className="grid gap-x-8 gap-y-2 py-6 md:grid-cols-[1fr_2fr] md:items-baseline"
+                            className="grid grid-cols-[5.5rem_1fr] items-start gap-5 sm:grid-cols-[10rem_1fr] sm:gap-6"
                         >
-                            <div>
-                                <h3 className="heading-item">{project.name}</h3>
-                                <p className="mt-0.5 text-[15px] text-brand-deep">{project.status}</p>
+                            <div className={`overflow-hidden rounded-control ${project.panel}`}>
+                                <ProjectArt slug={project.slug} className="aspect-[4/3] w-full" />
                             </div>
-                            <p className="max-w-[64ch] leading-relaxed text-muted">{project.description}</p>
-                        </li>
+                            <div>
+                                <h3 className="text-xl font-medium leading-tight tracking-[-0.02em]">{project.name}</h3>
+                                <p className="mt-1 text-[15px] text-brand-deep">{project.status}</p>
+                                <p className="mt-2 leading-relaxed text-muted">{project.description}</p>
+                            </div>
+                        </article>
                     ))}
-                </ul>
+                </div>
             </div>
         </section>
     )
