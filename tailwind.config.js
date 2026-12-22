@@ -1,46 +1,25 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-    content: [
-        "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
-        "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
-        "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
-    ],
+    content: ['./src/components/**/*.{ts,tsx}', './src/app/**/*.{ts,tsx}'],
     theme: {
         extend: {
             colors: {
-                // Theme tokens are CSS variables (see globals.css) so the palette can change in one place.
-                ink: {
-                    DEFAULT: "rgb(var(--ink) / <alpha-value>)",
-                },
-                paper: {
-                    DEFAULT: "rgb(var(--paper) / <alpha-value>)",
-                    deep: "rgb(var(--paper-deep) / <alpha-value>)",
-                },
-                line: "rgb(var(--line) / <alpha-value>)",
-                stone: "rgb(var(--stone) / <alpha-value>)",
-                // Fixed tones for sections that are always dark.
-                night: "#232220",
-                cream: "#ECE8DF",
-                // Taken from the KusuConsult logo.
-                brand: {
-                    DEFAULT: "#1BA6E8",
-                    deep: "rgb(var(--brand-deep) / <alpha-value>)",
-                    teal: "#4C9AA6",
-                },
-                primary: "rgb(var(--brand-deep) / <alpha-value>)",
+                // Light surfaces
+                page: '#FFFFFF',
+                mist: '#F1F5F7',
+                line: '#D9E1E6',
+                ink: '#0D161D',
+                muted: '#4F5F6B',
+                // Dark surfaces: header, hero, footer
+                night: { DEFAULT: '#0D161D', raised: '#15222C', line: '#2B3B47', muted: '#A5B4BF' },
+                // From the KusuConsult logo. `deep` is the text-safe version on light surfaces.
+                brand: { DEFAULT: '#1BA6E8', light: '#5CC3F2', deep: '#0A6A9C' },
+                danger: '#B3261E',
             },
-            fontFamily: {
-                sans: ["var(--font-sans)", "system-ui", "sans-serif"],
-                serif: ["var(--font-serif)", "Georgia", "serif"],
-                mono: ["var(--font-mono)", "ui-monospace", "monospace"],
-            },
-            letterSpacing: {
-                tightest: "-0.045em",
-            },
-            maxWidth: {
-                site: "88rem",
-            },
+            fontFamily: { sans: ['var(--font-sans)', 'system-ui', 'sans-serif'] },
+            maxWidth: { site: '76rem' },
+            borderRadius: { control: '6px', panel: '12px' },
         },
     },
     plugins: [],
-};
+}
