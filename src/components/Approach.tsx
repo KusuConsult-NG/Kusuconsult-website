@@ -6,7 +6,8 @@ export default function Approach() {
             <div className="container-site">
                 <div className="max-w-2xl">
                     <h2 className="heading-section">
-                        Start with the problem, <span className="inline-block">not the stack</span>
+                        Start with the problem, <br className="hidden sm:block" />
+                        not the stack
                     </h2>
                     <p className="mt-5 text-lg leading-relaxed text-muted">
                         Every project follows the same five steps, so you always know what has been agreed and what

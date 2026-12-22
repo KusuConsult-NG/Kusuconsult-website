@@ -1,5 +1,9 @@
 export const company = {
     name: 'KusuConsult',
+    url: 'https://www.kusuconsult.com',
+    founded: '2017',
+    summary:
+        'KusuConsult is an AI, software and IT solutions company in Jos, Plateau State, Nigeria. Since 2017 it has designed, built and supported digital products for government institutions, businesses and communities.',
     registration: 'RC 1864177',
     email: 'admin@kusuconsult.com',
     phone: { label: '+234 703 617 1049', href: 'tel:+2347036171049' },
@@ -13,9 +17,10 @@ export const navigation = [
     { name: 'About', href: '/#about' },
 ]
 
-export const services = [
+export const services: { title: string; text: string; href?: string }[] = [
     {
         title: 'Custom software',
+        href: '/services/software-development',
         text: 'Web platforms, mobile apps, dashboards and payment-enabled systems, built around how your organisation works.',
     },
     {
@@ -24,6 +29,7 @@ export const services = [
     },
     {
         title: 'AI and data',
+        href: '/services/ai-solutions',
         text: 'Voice and chat assistants, workflow automation and analytics, used where they add measurable value.',
     },
     {
@@ -32,7 +38,7 @@ export const services = [
     },
     {
         title: 'Blockchain and Web3',
-        text: 'Decentralised applications and smart contracts for practical needs in trade, finance and agriculture.',
+        text: 'Decentralised applications and smart contracts for practical needs in trade, finance and agriculture, backed by nine years of Web3 work.',
     },
     {
         title: 'Product and project management',
@@ -77,5 +83,28 @@ export const programmes = [
     {
         title: 'Blockchain Development Academy',
         text: 'Three-month bootcamps for new and experienced engineers, focused on growing the number of women developers.',
+    },
+]
+
+export const faqs = [
+    {
+        question: 'What does KusuConsult do?',
+        answer: 'KusuConsult is a technology company in Jos, Plateau State, Nigeria. It builds AI assistants, custom software, mobile apps and Web3 applications, and helps organisations move manual processes onto digital systems.',
+    },
+    {
+        question: 'Which AI solutions does KusuConsult build?',
+        answer: 'Voice and WhatsApp assistants, workflow automation, decision support and analytics. Its AI platforms include the Plateau State Citizen Contact Centre and the PLASCHEMA Helpline.',
+    },
+    {
+        question: 'Can your AI assistants work in Nigerian languages?',
+        answer: 'Yes. The Plateau State Citizen Contact Centre is designed for English, Hausa and Nigerian Pidgin, by telephone and WhatsApp.',
+    },
+    {
+        question: 'Who does KusuConsult work with?',
+        answer: 'Government and civic institutions, agriculture and commodity businesses, small and medium-sized enterprises, financial technology and Web3 teams, and education organisations.',
+    },
+    {
+        question: 'How do I start a project?',
+        answer: 'Send a message through the contact form, email admin@kusuconsult.com or call +234 703 617 1049. The first consultation is free. The office is at Nenrot Plaza, Domkat Bali Road, Jos.',
     },
 ]

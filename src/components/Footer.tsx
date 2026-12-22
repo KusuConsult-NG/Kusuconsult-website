@@ -2,7 +2,13 @@ import Link from 'next/link'
 import { company, navigation } from '@/content/site'
 import Wordmark from './Wordmark'
 
-const links = [...navigation, { name: 'Contact', href: '/#contact' }, { name: 'Privacy policy', href: '/privacy-policy' }]
+const links = [
+    ...navigation,
+    { name: 'AI solutions', href: '/services/ai-solutions' },
+    { name: 'Software development', href: '/services/software-development' },
+    { name: 'Contact', href: '/#contact' },
+    { name: 'Privacy policy', href: '/privacy-policy' },
+]
 
 export default function Footer() {
     return (

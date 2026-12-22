@@ -15,6 +15,7 @@ npm run dev
 
 - `src/content/site.ts`: company details, navigation, services, process, sectors and values
 - `src/content/projects.ts`: selected work
+- `src/content/servicePages.ts` and `schema.ts`: service landing pages and structured data for search
 - `src/components/`: one component per page section
 - `tailwind.config.js`: colours, font and radius tokens
 - `src/app/actions/contact.ts`: contact form email delivery
