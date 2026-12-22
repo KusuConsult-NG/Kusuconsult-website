@@ -6,7 +6,7 @@ export default function Hero() {
         <section className="on-dark bg-night text-white">
             <div className="container-site grid items-center gap-20 py-20 md:py-28 lg:grid-cols-[1.4fr_1fr]">
                 <div>
-                    <h1 className="text-[2.5rem] font-semibold leading-[1.06] tracking-[-0.03em] sm:text-5xl lg:text-[4rem]">
+                    <h1 className="text-[2.5rem] font-medium leading-[1.02] tracking-[-0.035em] sm:text-6xl lg:text-[4.75rem]">
                         AI and software solutions, built in Jos for Nigeria.
                     </h1>
                     <p className="mt-6 max-w-xl text-lg leading-relaxed text-night-muted">

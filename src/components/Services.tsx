@@ -1,34 +1,35 @@
 import Link from 'next/link'
+import { ArrowUpRight } from 'lucide-react'
 import { services } from '@/content/site'
 
 export default function Services() {
     return (
-        <section id="services" className="section bg-mist">
-            <div className="container-site grid gap-x-8 gap-y-12 lg:grid-cols-[1fr_2fr]">
-                <div className="lg:sticky lg:top-28 lg:self-start">
-                    <h2 className="heading-section">What we do</h2>
-                    <p className="mt-5 max-w-sm text-lg leading-relaxed text-muted">
-                        One team from the first workshop to long after launch.
-                    </p>
-                </div>
-                <dl className="grid gap-x-10 gap-y-10 sm:grid-cols-2">
+        <section id="services" className="on-dark section bg-night text-white">
+            <div className="container-site">
+                <h2 className="heading-section max-w-3xl">One team, from the first workshop to long after launch.</h2>
+                <ul className="mt-14 border-t border-night-line">
                     {services.map((service) => (
-                        <div key={service.title} className="max-w-[60ch] sm:first:col-span-2">
-                            <dt className="heading-item">{service.title}</dt>
-                            <dd className="mt-2 leading-relaxed text-muted">{service.text}</dd>
-                            {service.href && (
-                                <dd className="mt-3">
+                        <li
+                            key={service.title}
+                            className="grid gap-x-10 gap-y-2 border-b border-night-line py-7 md:grid-cols-2 md:items-baseline"
+                        >
+                            <h3 className="text-2xl font-medium leading-tight tracking-[-0.02em] md:text-[2rem]">
+                                {service.href ? (
                                     <Link
                                         href={service.href}
-                                        className="font-medium text-brand-deep underline underline-offset-4 hover:text-ink"
+                                        className="inline-flex items-center gap-3 text-brand-light transition-colors hover:text-white"
                                     >
-                                        More about {service.title === 'AI and data' ? 'AI solutions' : 'software development'}
+                                        {service.title}
+                                        <ArrowUpRight aria-hidden className="h-6 w-6 shrink-0" strokeWidth={1.75} />
                                     </Link>
-                                </dd>
-                            )}
-                        </div>
+                                ) : (
+                                    service.title
+                                )}
+                            </h3>
+                            <p className="max-w-[56ch] leading-relaxed text-night-muted">{service.text}</p>
+                        </li>
                     ))}
-                </dl>
+                </ul>
             </div>
         </section>
     )

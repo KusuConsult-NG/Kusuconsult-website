@@ -19,7 +19,8 @@
     text-wrap: balance;
   }
 
-  p {
+  p,
+  dd {
     text-wrap: pretty;
   }
 
@@ -46,7 +47,7 @@
   }
 
   .heading-section {
-    @apply text-3xl font-semibold leading-[1.1] tracking-[-0.025em] md:text-[2.75rem];
+    @apply text-[2.125rem] font-medium leading-[1.08] tracking-[-0.03em] md:text-[3.5rem];
   }
 
   .heading-item {

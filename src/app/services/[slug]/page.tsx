@@ -54,7 +54,7 @@ export default function ServicePage({ params }: Props) {
                         </span>
                         <span aria-current="page">{page.name}</span>
                     </nav>
-                    <h1 className="mt-6 max-w-3xl text-[2.5rem] font-semibold leading-[1.06] tracking-[-0.03em] sm:text-5xl lg:text-[3.5rem]">
+                    <h1 className="mt-6 max-w-3xl text-[2.5rem] font-medium leading-[1.04] tracking-[-0.035em] sm:text-6xl lg:text-[4.25rem]">
                         {page.heading}
                     </h1>
                     <p className="mt-6 max-w-2xl text-lg leading-relaxed text-night-muted">{page.intro}</p>

@@ -37,7 +37,7 @@ export default function Contact() {
     const link = 'font-medium text-ink underline decoration-line decoration-2 underline-offset-4 hover:decoration-brand'
 
     return (
-        <section id="contact" className="section bg-mist">
+        <section id="contact" className="section">
             <div className="container-site grid gap-x-16 gap-y-12 lg:grid-cols-2">
                 <div>
                     <h2 className="heading-section">Tell us what you&rsquo;re planning</h2>
@@ -66,7 +66,7 @@ export default function Contact() {
                 <form
                     ref={formRef}
                     action={onSubmit}
-                    className="space-y-5 rounded-panel border border-line bg-page p-6 sm:p-8"
+                    className="space-y-5 rounded-panel bg-mist p-6 sm:p-10"
                 >
                     <div className="grid gap-5 sm:grid-cols-2">
                         <Field label="Name" name="name" autoComplete="name" />

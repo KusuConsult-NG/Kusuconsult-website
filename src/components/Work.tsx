@@ -1,19 +1,25 @@
-import { featuredProjects, projects } from '@/content/projects'
+import { projects, type Project } from '@/content/projects'
+import ProjectArt from './ProjectArt'
 
-function Featured({ project }: { project: (typeof featuredProjects)[keyof typeof featuredProjects] }) {
+const [lead, ...others] = projects
+const pair = others.slice(0, 2)
+const rest = others.slice(2)
+
+function Tile({ project, large = false }: { project: Project; large?: boolean }) {
     return (
-        <article id={project.slug} className="flex flex-col rounded-panel border border-line p-6 sm:p-9">
-            <h3 className="text-2xl font-semibold leading-tight tracking-[-0.02em]">{project.name}</h3>
-            <p className="mt-2 font-medium text-brand-deep">{project.status}</p>
-            <p className="mb-8 mt-4 leading-relaxed text-muted">{project.description}</p>
-            <dl className="mt-auto divide-y divide-line border-t border-line">
-                {project.facts.map((fact) => (
-                    <div key={fact.label} className="grid grid-cols-[6.5rem_1fr] gap-4 py-3.5 last:pb-0">
-                        <dt className="text-muted">{fact.label}</dt>
-                        <dd className="font-medium">{fact.value}</dd>
-                    </div>
-                ))}
-            </dl>
+        <article id={project.slug}>
+            <div className={`overflow-hidden rounded-panel ${project.panel}`}>
+                <ProjectArt slug={project.slug} className={`w-full ${large ? 'aspect-[14/9]' : 'aspect-[20/13]'}`} />
+            </div>
+            <h3
+                className={`mt-6 font-medium leading-tight tracking-[-0.02em] ${large ? 'text-2xl md:text-3xl' : 'text-xl'}`}
+            >
+                {project.name}
+            </h3>
+            <p className="mt-1 text-[15px] text-brand-deep">{project.status}</p>
+            <p className={`mt-3 max-w-[52ch] leading-relaxed text-muted ${large ? 'md:text-lg' : ''}`}>
+                {project.description}
+            </p>
         </article>
     )
 }
@@ -22,34 +28,37 @@ export default function Work() {
     return (
         <section id="work" className="section">
             <div className="container-site">
-                <div className="max-w-2xl">
-                    <h2 className="heading-section">Selected work</h2>
-                    <p className="mt-5 text-lg leading-relaxed text-muted">
-                        Platforms, ventures and product initiatives across government, healthcare, agriculture and
-                        commerce. More samples are available on request.
-                    </p>
-                </div>
+                <h2 className="heading-section max-w-4xl">
+                    Selected work, from a state contact centre to a farmers&rsquo; marketplace.
+                </h2>
 
-                <div className="mt-12 grid gap-6 md:grid-cols-2">
-                    <Featured project={featuredProjects.contactCentre} />
-                    <Featured project={featuredProjects.plaschema} />
-                </div>
+                <article
+                    id={lead.slug}
+                    className={`mt-14 grid overflow-hidden rounded-panel text-ink lg:grid-cols-[1fr_1.35fr] ${lead.panel}`}
+                >
+                    <div className="flex flex-col justify-end p-7 sm:p-10 lg:p-12">
+                        <h3 className="text-3xl font-medium leading-[1.08] tracking-[-0.025em] md:text-[2.75rem]">
+                            {lead.name}
+                        </h3>
+                        <p className="mt-3 font-medium">{lead.status}</p>
+                        <p className="mt-6 max-w-[46ch] text-lg leading-relaxed">{lead.description}</p>
+                    </div>
+                    <ProjectArt
+                        slug={lead.slug}
+                        className="order-first aspect-[18/13] w-full lg:order-none lg:h-full lg:min-h-[33rem]"
+                    />
+                </article>
 
-                <ul className="mt-16 divide-y divide-line border-y border-line">
-                    {projects.map((project) => (
-                        <li
-                            key={project.slug}
-                            id={project.slug}
-                            className="grid gap-x-8 gap-y-2 py-6 md:grid-cols-[1fr_2fr] md:items-baseline"
-                        >
-                            <div>
-                                <h3 className="heading-item">{project.name}</h3>
-                                <p className="mt-0.5 text-[15px] text-brand-deep">{project.status}</p>
-                            </div>
-                            <p className="max-w-[64ch] leading-relaxed text-muted">{project.description}</p>
-                        </li>
+                <div className="mt-14 grid gap-x-6 gap-y-14 md:grid-cols-2">
+                    {pair.map((project) => (
+                        <Tile key={project.slug} project={project} large />
                     ))}
-                </ul>
+                </div>
+                <div className="mt-16 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+                    {rest.map((project) => (
+                        <Tile key={project.slug} project={project} />
+                    ))}
+                </div>
             </div>
         </section>
     )

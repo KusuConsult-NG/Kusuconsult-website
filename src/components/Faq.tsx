@@ -2,7 +2,7 @@ import { faqs } from '@/content/site'
 
 export default function Faq() {
     return (
-        <section id="faq" className="section border-t border-line">
+        <section id="faq" className="section bg-mist">
             <div className="container-site grid gap-x-8 gap-y-10 lg:grid-cols-[1fr_2fr]">
                 <h2 className="heading-section">Common questions</h2>
                 <dl className="divide-y divide-line border-y border-line">
