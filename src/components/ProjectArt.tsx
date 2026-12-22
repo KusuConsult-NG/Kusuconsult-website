@@ -8,13 +8,12 @@ const pine = '#0E4A52'
 const clay = '#E4572E'
 const sky = '#CDE9F7'
 
-/** Flat illustrations, one per project. They crop from the centre to fill their panel. */
+/** Flat illustrations, one per project. */
 const art: Record<string, { viewBox: string; drawing: ReactNode }> = {
     'plateau-contact-centre': {
         viewBox: '0 0 720 520',
         drawing: (
             <>
-                <path d="M720 0H400C330 150 330 370 420 520H720Z" fill="#0F8FCB" />
                 {/* Handset */}
                 <g transform="rotate(-38 360 270)">
                     <path
@@ -141,10 +140,17 @@ const art: Record<string, { viewBox: string; drawing: ReactNode }> = {
     },
 }
 
-export default function ProjectArt({ slug, className }: { slug: string; className?: string }) {
+type Props = {
+    slug: string
+    className?: string
+    /** `slice` crops the drawing to fill its box; `meet` shows all of it. */
+    fit?: 'slice' | 'meet'
+}
+
+export default function ProjectArt({ slug, className, fit = 'slice' }: Props) {
     const { viewBox, drawing } = art[slug]
     return (
-        <svg viewBox={viewBox} preserveAspectRatio="xMidYMid slice" aria-hidden className={className}>
+        <svg viewBox={viewBox} preserveAspectRatio={`xMidYMid ${fit}`} aria-hidden className={className}>
             {drawing}
         </svg>
     )
